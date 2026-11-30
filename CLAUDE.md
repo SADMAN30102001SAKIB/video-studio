@@ -29,6 +29,7 @@ follow its rules (theme object, no linear easing, 5-layer stack, render → insp
 | `out/` | Renders |
 | `src/` | Remotion: `theme.ts` → `Root.tsx` (one `<Composition>` per video/cutdown) → `scenes/` → `components/` |
 | `tools/` | Python helpers — run from the repo root with `.venv\Scripts\python`, except `align.py` → `.venv-df\Scripts\python` |
+| `history/` | One notes file per finished video (committed to git) — see "Video history" |
 
 ## Pipeline
 1. **Study references** — `python tools/analyze_ref.py inputs/refs/<reel>.mp4` → pacing stats + one still per shot in `work/refs/<reel>/`. Look at the stills; note type, colour, transitions, shot length.
@@ -42,7 +43,7 @@ follow its rules (theme object, no linear easing, 5-layer stack, render → insp
    **Video clips** — normalise every phone/camera clip before use (fixes variable frame rate and HEVC; verified): `ffmpeg -i in.mov -r 30 -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac public/clip.mp4`. HDR clips (iPhone default) are NOT handled: zscale tone-mapping failed ("no path between colorspaces") on the installed ffmpeg in a synthetic test. Best fix: user records with HDR off (iPhone: Settings → Camera → Formats → HDR Video off). If an HDR clip arrives, solve tone-mapping on that real file and update this line.
 6. **Scratch VO (optional)** — `.venv\Scripts\edge-tts --voice bn-BD-PradeepNeural --file inputs/script/script.txt --write-media work/scratch.mp3` (or `bn-BD-NabanitaNeural`) to lock timing before the real recording.
 7. **Build** in `src/`, preview with `npm run studio`.
-8. **Render + verify** — `npx remotion render src/index.ts <Id> out/<name>.mp4 --codec h264 --crf 16`, extract frames with ffmpeg, inspect, fix, re-render.
+8. **Render + verify** — `npx remotion render src/index.ts <Id> out/<name>.mp4 --codec h264 --crf 16`, extract frames with ffmpeg, inspect, fix, re-render. The user wants **fastest renders**: full speed, never lower process priority or concurrency to keep the PC responsive.
 9. **Deliver** one master per aspect ratio: 1080×1920 (Reels/TikTok/Shorts), 1080×1080 (feed), 1920×1080 (YouTube). Social loudness target −14 LUFS.
 
 ## Installed extras
@@ -65,6 +66,11 @@ follow its rules (theme object, no linear easing, 5-layer stack, render → insp
   - **SFX kit**: the skill mentions SFX synth scripts that aren't shipped → write `tools/make_sfx.js` (Node, 16-bit WAVs into `public/sfx/`) if the user provides no SFX.
   - **3D**: no guidance yet → build a reusable `src/components/` 3D piece with `@remotion/three` and note its usage here.
   - **GPU rendering**: nothing uses the GPU yet. On the first render with heavy effects (blur, glow, 3D), time it with and without `--gl=angle` and keep the faster setting in `remotion.config.ts`.
+
+## Video history
+- When a video is delivered, write `history/YYYY-MM-DD-<short-name>.md` (5–15 lines): brief (product, goal, platforms/lengths) · style (refs, palette, fonts, pacing) · effects/components used or built (with `src/` paths and composition IDs) · user feedback and what changed · what to reuse or avoid next time.
+- Before starting a new video, skim `history/` — when the user says "like the X video", open that file first.
+- Durable preferences that apply to every video go in "Working with the user" above, not only in history.
 
 ## Voice options (licensing matters for ads)
 - Final ads: the user's own voice > Azure TTS free tier (bn-BD Nabanita/Pradeep, commercially licensed) > ElevenLabs paid (v3 has Bengali, test first).
