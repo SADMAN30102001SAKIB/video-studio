@@ -80,6 +80,6 @@ follow its rules (theme object, no linear easing, 5-layer stack, render → insp
 
 ## Notes
 - Windows + PowerShell.
-- Git/GitHub holds the pipeline only. `inputs/`, `public/`, `out/`, `work/` contents, venvs and `node_modules` are git-ignored (large, private or rebuilt) — user media is NOT backed up by GitHub. New PC: clone, then run Fresh-machine setup. Commit pipeline changes (tools, components, CLAUDE.md) when the user asks.
+- Git/GitHub holds the pipeline only. `inputs/`, `public/`, `out/`, `work/` contents, venvs and `node_modules` are git-ignored (large, private or rebuilt) — user media is NOT backed up by GitHub. New PC: clone, then run Fresh-machine setup. Commit pipeline changes (tools, components, CLAUDE.md) when the user asks — **directly to `main` and push; no branches, no PRs.**
 - `SmokeTest` composition only verifies the toolchain; delete it once real work starts.
 - Remotion licence: free for this solo creator; recheck if the team grows past 3.
