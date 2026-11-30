@@ -39,14 +39,16 @@ with torch.inference_mode():
 spans = aligner(emission[0], tokenizer(seq))
 spf = wave.size(1) / emission.size(1) / bundle.sample_rate  # seconds per emission frame
 
-# Speech-energy map (per emission frame) to tell speech from silence.
-fl = wave.size(1) // emission.size(1)
-rms = wave[0, : fl * emission.size(1)].reshape(-1, fl).pow(2).mean(1).sqrt()
-speech = rms > 0.1 * torch.quantile(rms, 0.95)
+# Frames where the model hears a letter (wildcard excluded). Breaths, lip smacks and room noise
+# score 0 here; loudness-based detection mistook them for speech on real recordings.
+labels = bundle.get_dict()
+em = emission[0].clone()
+em[:, labels["*"]] = float("-inf")
+heard = em.argmax(-1) != labels["-"]
 
 
-def speech_secs(a, b):  # seconds of speech between two times
-    return speech[int(a / spf): int(b / spf)].sum().item() * spf
+def letter_secs(a, b):  # seconds of letter frames between two times
+    return heard[int(a / spf): int(b / spf)].sum().item() * spf
 
 
 times, stars = [None] * len(words), []
@@ -77,7 +79,7 @@ out.write_text(json.dumps(caps, indent=1, ensure_ascii=False), encoding="utf-8")
 issues = []  # (start_s, end_s, kind, word index or None)
 # 1) Unscripted speech absorbed by a wildcard (ad-lib / extra phrase / retake).
 for s, e in stars:
-    if speech_secs(s, e) > 0.6:
+    if letter_secs(s, e) >= 0.12:  # ~6 letters; real tests: noise 0.00 s, a spoken sentence 3.9 s
         issues.append((s, e, "speech that is not in the script (ad-lib / extra words / retake)", None))
 # 2) Words squeezed far below the normal speaking rate (line skipped in the recording).
 rate = sorted((t[1] - t[0]) / len(roman[i]) for i, t in enumerate(times) if roman[i] and t[2] and t[2] > 0.5)
@@ -85,6 +87,11 @@ med = rate[len(rate) // 2] if rate else 0.06
 for i, (s, e, sc) in enumerate(times):
     if roman[i] and (e - s) < 0.35 * med * len(roman[i]):
         issues.append((s, e, "recording differs from the script (words changed, skipped or cut)", i))
+    # Word stretched far beyond normal pace: extra words spoken mid-sentence got absorbed into it.
+    # Real voices (FLEURS, 5 speakers): clean words had ≤0.6 s extra time (a spelled-out acronym),
+    # a hidden 3-word ad-lib gave its neighbour 1.8 s extra. Threshold sits between.
+    elif roman[i] and (e - s) > 2.5 * med * len(roman[i]) and (e - s) - med * len(roman[i]) > 1.0:
+        issues.append((s, e, "speech that is not in the script (ad-lib / extra words / retake)", i))
 # 3) Low match confidence (word said differently / replaced).
 for i, (s, e, sc) in enumerate(times):
     if sc is not None and sc < (0.12 if latin[i] else 0.45):
