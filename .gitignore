@@ -1,0 +1,20 @@
+# Rebuilt on each machine (see CLAUDE.md → Fresh-machine setup)
+node_modules/
+.venv/
+.venv-df/
+
+# Media and generated files: large, private, or regenerable — keep folders, not contents
+inputs/*/*
+!inputs/*/.gitkeep
+public/*
+!public/.gitkeep
+out/*
+!out/.gitkeep
+work/
+
+# Misc
+__pycache__/
+*.pyc
+.env
+Thumbs.db
+desktop.ini

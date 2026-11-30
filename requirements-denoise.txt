@@ -1,0 +1,10 @@
+# Torch venv (.venv-df): DeepFilterNet + forced alignment — separate because DeepFilterNet needs numpy 1.x while rembg/opencv need numpy 2.
+# Python 3.11 (torch 2.2.2 has no wheels for 3.13+). Install: .venv-df\Scripts\pip install -r requirements-denoise.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2+cpu
+torchaudio==2.2.2+cpu
+DeepFilterNet==0.5.6
+numpy==1.26.4
+soundfile==0.14.0
+# forced alignment (tools/align.py): torchaudio MMS_FA + romanizer. The MMS model (~1.2 GB) downloads on first run.
+uroman==1.3.1.1
