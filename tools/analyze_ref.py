@@ -1,13 +1,14 @@
 """Study a reference reel: shot cuts, pacing stats, one still per shot.
-Usage: python tools/analyze_ref.py inputs/refs/reel.mp4 [--threshold 27]
-Writes work/refs/<name>/{shots.json, shot_###.jpg}
+Usage: python tools/analyze_ref.py inputs/<n>/refs/reel.mp4 [--threshold 27]
+Writes work/<n>/refs/<name>/{shots.json, shot_###.jpg}
 """
 import argparse, json, pathlib, subprocess
 from scenedetect import detect, ContentDetector
+from video_paths import video_dir
 
 p = argparse.ArgumentParser(); p.add_argument("video"); p.add_argument("--threshold", type=float, default=27.0)
 a = p.parse_args()
-src = pathlib.Path(a.video); out = pathlib.Path("work/refs") / src.stem; out.mkdir(parents=True, exist_ok=True)
+src = pathlib.Path(a.video); out = video_dir("work", src, "refs", src.stem)
 scenes = detect(str(src), ContentDetector(threshold=a.threshold))
 shots = [{"start": round(s.get_seconds(), 3), "end": round(e.get_seconds(), 3)} for s, e in scenes]
 if not shots:  # single continuous shot

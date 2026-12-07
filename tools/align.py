@@ -1,11 +1,12 @@
 """Forced alignment: exact script text + voiceover -> per-word timings (any language, incl. Bangla + English).
 Caption text comes from the script (perfect spelling), timings from Meta's MMS aligner (torchaudio MMS_FA).
 Also checks whether the recording actually matches the script and reports suspect spots.
-Usage (runs in .venv-df):  .venv-df\\Scripts\\python tools/align.py public/vo.wav inputs/script/script.txt
-Writes work/<audio name>.captions.json  ([{text, startMs, endMs, timestampMs, confidence}])
-   and work/<audio name>.mismatch.txt   (only if suspect spots were found)
+Usage (runs in .venv-df):  .venv-df\\Scripts\\python tools/align.py public/<n>/vo.wav inputs/<n>/script/script.txt
+Writes work/<n>/<audio name>.captions.json  ([{text, startMs, endMs, timestampMs, confidence}])
+   and work/<n>/<audio name>.mismatch.txt   (only if suspect spots were found)
 """
 import json, pathlib, re, sys
+from video_paths import video_dir
 
 import torch, torchaudio
 import uroman as ur
@@ -71,8 +72,7 @@ for w, (s, e, sc) in zip(words, times):
     caps.append({"text": " " + w, "startMs": s, "endMs": e, "timestampMs": (s + e) // 2,
                  "confidence": round(sc, 3) if sc is not None else 0.0})
 stem = pathlib.Path(audio_path).stem
-out = pathlib.Path("work") / f"{stem}.captions.json"
-out.parent.mkdir(exist_ok=True)
+out = video_dir("work", audio_path) / f"{stem}.captions.json"
 out.write_text(json.dumps(caps, indent=1, ensure_ascii=False), encoding="utf-8")
 
 # ---- Mismatch check -------------------------------------------------------
@@ -114,7 +114,7 @@ for n, r in enumerate(regions, 1):
     lo, hi = (min(near), max(near)) if near else (0, 0)
     ctx = " ".join(words[max(0, lo - 2): hi + 3])
     lines.append(f"{n}. {fmt(r['start'])}–{fmt(r['end'])}: {'; '.join(sorted(r['kinds']))}\n   script there: \"{ctx}\"")
-report = pathlib.Path("work") / f"{stem}.mismatch.txt"
+report = out.parent / f"{stem}.mismatch.txt"
 if lines:
     report.write_text("Recording vs script — check these spots:\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
 elif report.exists():

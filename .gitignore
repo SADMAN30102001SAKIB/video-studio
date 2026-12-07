@@ -4,8 +4,8 @@ node_modules/
 .venv-df/
 
 # Media and generated files: large, private, or regenerable — keep folders, not contents
-inputs/*/*
-!inputs/*/.gitkeep
+inputs/*
+!inputs/.gitkeep
 public/*
 !public/.gitkeep
 out/*

@@ -15,35 +15,40 @@ follow its rules (theme object, no linear easing, 5-layer stack, render → insp
 - When adding a Python package: install it, run `pip check`, then pin it in the matching requirements file.
 - The `remotion-motion-graphics` skill comes from the user's Claude account (plugin), not this folder. If it's missing, ask the user to sign in with that account; meanwhile follow the rules summarized at the top.
 
-## Folders
+## Folders — one numbered folder per video
+Every new video gets the next number `<n>` (1, 2, 3 …) and keeps all its files under that number, so videos never mix.
+`python tools/new_video.py` creates `inputs/<next>/` with the six subfolders and prints the number (the user may also create them by hand).
 | Path | What goes there |
 |---|---|
-| `inputs/script/` | The ad script |
-| `inputs/voice/` | Raw voiceover recordings (never edit in place) |
-| `inputs/refs/` | Reference reels + style screenshots (NOT bundled — keep out of `public/`) |
-| `inputs/images/` | Raw photos / graphics |
-| `inputs/brand/` | Logo, fonts, colour notes |
-| `inputs/music/` | Music beds, SFX |
-| `public/` | Only processed assets the video actually uses (load with `staticFile()`) |
-| `work/` | Generated analysis: captions JSON, beat grids, reference shot stills, test frames |
-| `out/` | Renders |
-| `src/` | Remotion: `theme.ts` → `Root.tsx` (one `<Composition>` per video/cutdown) → `scenes/` → `components/` |
+| `inputs/<n>/script/` | The ad script |
+| `inputs/<n>/voice/` | Raw voiceover recordings (never edit in place) |
+| `inputs/<n>/refs/` | Reference reels + style screenshots (NOT bundled — keep out of `public/`) |
+| `inputs/<n>/images/` | Raw photos / graphics |
+| `inputs/<n>/brand/` | Logo, fonts, colour notes |
+| `inputs/<n>/music/` | Music beds, SFX |
+| `public/<n>/` | Only processed assets that video actually uses (`staticFile("<n>/vo.wav")`) |
+| `work/<n>/` | Generated analysis: captions JSON, beat grids, reference shot stills, test frames |
+| `out/<n>/` | Renders |
+| `src/` | Remotion: `theme.ts` → `Root.tsx` → `videos/v<n>/` (that video's scenes + its `<Composition>`s, IDs prefixed `V<n>-`, e.g. `V2-Reel`) → shared `components/` |
+- Tools find the video number from the path they are given (`inputs/<n>/…` or `public/<n>/…`, via `tools/video_paths.py`) and write to `work/<n>/` or `public/<n>/` on their own; they refuse a path without a number.
+- When the user says "video 2" or "folder 2", that means `inputs/2/`. Reusable pieces built for one video go to shared `src/components/` / `tools/`, never inside `videos/v<n>/`.
 | `tools/` | Python helpers — run from the repo root with `.venv\Scripts\python`, except `align.py` → `.venv-df\Scripts\python` |
 | `history/` | One notes file per finished video (committed to git) — see "Video history" |
 
 ## Pipeline
-1. **Study references** — `python tools/analyze_ref.py inputs/refs/<reel>.mp4` → pacing stats + one still per shot in `work/refs/<reel>/`. Look at the stills; note type, colour, transitions, shot length.
-2. **Clean voice** — `.venv-df\Scripts\deepFilter inputs/voice/vo.wav -o work/` (or ffmpeg `afftdn`), then loudness: `ffmpeg -i in.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 public/vo.wav`.
-3. **Word timing** — `.venv-df\Scripts\python tools/align.py public/vo.wav inputs/script/script.txt` → `work/vo.captions.json` (feeds `@remotion/captions`; align scenes to word `startMs`).
+All paths below are for video `<n>`.
+1. **Study references** — `python tools/analyze_ref.py inputs/<n>/refs/<reel>.mp4` → pacing stats + one still per shot in `work/<n>/refs/<reel>/`. Look at the stills; note type, colour, transitions, shot length.
+2. **Clean voice** — `.venv-df\Scripts\deepFilter inputs/<n>/voice/vo.wav -o work/<n>/` (or ffmpeg `afftdn`), then loudness: `ffmpeg -i in.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 public/<n>/vo.wav`.
+3. **Word timing** — `.venv-df\Scripts\python tools/align.py public/<n>/vo.wav inputs/<n>/script/script.txt` → `work/<n>/vo.captions.json` (feeds `@remotion/captions`; align scenes to word `startMs`).
    - Forced alignment (Meta MMS via torchaudio): caption text = the script verbatim; on Bangla 87% of words within 1 frame, 95% within 2; ~1× real time on CPU.
    - Script = plain UTF-8 text of exactly what is spoken (remove stage directions). Scripts always arrive as **UTF-8 Unicode .txt** (the user's format is verified to work). If text ever looks like `Avgvi †mvbvi`, it was typed in Bijoy (non-Unicode) — ask the user for a Unicode version. Mixed Bangla+English works (English words score lower, 0.25–0.75 — normal). Digits take the gap between neighbours; write numbers as Bangla words if they must land exactly.
-   - **Mismatch check — always read it.** It prints "Recording matches the script." or writes `work/<audio>.mismatch.txt` with timestamps of changed/skipped words or unscripted speech. Ask the user what they actually said there, fix the script, re-align until it matches — captions must never show words that weren't spoken. Verified on real voices (8 FLEURS Bengali speakers: 0 false alarms; skipped line, whole-sentence ad-lib, 3 extra words mid-sentence, 3 changed words and 1 changed word all caught at the right spot) and on TTS. Detection uses letters the model hears (not loudness — breaths/noise caused false alarms) plus abnormal word stretch. Misses by design: a 1-word ad-lib or filler. Not yet tested on the user's own voice/mic — if it gives false alarms, tune thresholds in align.py and note it here.
-4. **Beat grid** — `python tools/beats.py inputs/music/<track>.mp3` → BPM, frames/beat, beat frames for cuts. It always returns a BPM, even for ambient/beatless or tempo-changing music — listen-check: if the track has no clear steady beat, ignore the grid and time cuts to the voice (word timings) instead.
-5. **Cutouts** — `python tools/cutout.py inputs/images/` → transparent PNGs in `public/cutouts/`. No upscaler: if an image is smaller than its on-screen size, ask the user for a larger version.
-   **Video clips** — normalise every phone/camera clip before use (fixes variable frame rate and HEVC; verified): `ffmpeg -i in.mov -r 30 -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac public/clip.mp4`. HDR clips (iPhone default) are NOT handled: zscale tone-mapping failed ("no path between colorspaces") on the installed ffmpeg in a synthetic test. Best fix: user records with HDR off (iPhone: Settings → Camera → Formats → HDR Video off). If an HDR clip arrives, solve tone-mapping on that real file and update this line.
-6. **Scratch VO (optional)** — `.venv\Scripts\edge-tts --voice bn-BD-PradeepNeural --file inputs/script/script.txt --write-media work/scratch.mp3` (or `bn-BD-NabanitaNeural`) to lock timing before the real recording.
+   - **Mismatch check — always read it.** It prints "Recording matches the script." or writes `work/<n>/<audio>.mismatch.txt` with timestamps of changed/skipped words or unscripted speech. Ask the user what they actually said there, fix the script, re-align until it matches — captions must never show words that weren't spoken. Verified on real voices (8 FLEURS Bengali speakers: 0 false alarms; skipped line, whole-sentence ad-lib, 3 extra words mid-sentence, 3 changed words and 1 changed word all caught at the right spot) and on TTS. Detection uses letters the model hears (not loudness — breaths/noise caused false alarms) plus abnormal word stretch. Misses by design: a 1-word ad-lib or filler. Not yet tested on the user's own voice/mic — if it gives false alarms, tune thresholds in align.py and note it here.
+4. **Beat grid** — `python tools/beats.py inputs/<n>/music/<track>.mp3` → `work/<n>/<track>.beats.json`: BPM, frames/beat, beat frames for cuts. It always returns a BPM, even for ambient/beatless or tempo-changing music — listen-check: if the track has no clear steady beat, ignore the grid and time cuts to the voice (word timings) instead.
+5. **Cutouts** — `python tools/cutout.py inputs/<n>/images/` → transparent PNGs in `public/<n>/cutouts/`. No upscaler: if an image is smaller than its on-screen size, ask the user for a larger version.
+   **Video clips** — normalise every phone/camera clip before use (fixes variable frame rate and HEVC; verified): `ffmpeg -i in.mov -r 30 -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac public/<n>/clip.mp4`. HDR clips (iPhone default) are NOT handled: zscale tone-mapping failed ("no path between colorspaces") on the installed ffmpeg in a synthetic test. Best fix: user records with HDR off (iPhone: Settings → Camera → Formats → HDR Video off). If an HDR clip arrives, solve tone-mapping on that real file and update this line.
+6. **Scratch VO (optional)** — `.venv\Scripts\edge-tts --voice bn-BD-PradeepNeural --file inputs/<n>/script/script.txt --write-media work/<n>/scratch.mp3` (or `bn-BD-NabanitaNeural`) to lock timing before the real recording.
 7. **Build** in `src/`. **Review with the user in Remotion Studio** (`npm run studio` in the background, then open `http://localhost:3000` in the app's browser pane): it hot-reloads on every code change and shows time + frame number, so the user gives feedback as "at 0:12 / frame 360, …". Fix, let it reload, repeat; render the final MP4 only after approval.
-8. **Render + verify** — `npx remotion render src/index.ts <Id> out/<name>.mp4 --codec h264 --crf 16`, extract frames with ffmpeg, inspect, fix, re-render. The user wants **fastest renders**: full speed, never lower process priority or concurrency to keep the PC responsive.
+8. **Render + verify** — `npx remotion render src/index.ts V<n>-<Id> out/<n>/<name>.mp4 --codec h264 --crf 16`, extract frames with ffmpeg, inspect, fix, re-render. The user wants **fastest renders**: full speed, never lower process priority or concurrency to keep the PC responsive.
 9. **Deliver** one master per aspect ratio: 1080×1920 (Reels/TikTok/Shorts), 1080×1080 (feed), 1920×1080 (YouTube). Social loudness target −14 LUFS.
 
 ## Installed extras
@@ -55,7 +60,7 @@ follow its rules (theme object, no linear easing, 5-layer stack, render → insp
 - Solo creator making eye-catching, varied social ad campaigns. Wants decisive recommendations (no "it depends") and lean setups (no bloat). Chose Remotion over HyperFrames.
 - **Every video is Bangla (bn-BD) and always comes with a script.** Captions, fonts (Bengali glyph support, e.g. Hind Siliguri / Noto Sans Bengali via Google Fonts) and timing tools must handle Bangla.
 - Internet is slow (~0.5 MB/s at times): state download sizes before big installs and avoid unnecessary ones.
-- The user only touches `inputs/` (drops assets) and reads `out/`. Everything else is Claude's to manage — never ask them to install anything; install it yourself (venv / npm).
+- The user only touches `inputs/<n>/` (drops assets for that video) and reads `out/<n>/`. Everything else is Claude's to manage — never ask them to install anything; install it yourself (venv / npm).
 - Show an early style test (a few seconds) before building a full video.
 
 ## Maintaining this pipeline (do this every session)
@@ -68,7 +73,7 @@ follow its rules (theme object, no linear easing, 5-layer stack, render → insp
   - **GPU rendering**: nothing uses the GPU yet. On the first render with heavy effects (blur, glow, 3D), time it with and without `--gl=angle` and keep the faster setting in `remotion.config.ts`.
 
 ## Video history
-- When a video is delivered, write `history/YYYY-MM-DD-<short-name>.md` (5–15 lines): brief (product, goal, platforms/lengths) · style (refs, palette, fonts, pacing) · effects/components used or built (with `src/` paths and composition IDs) · user feedback and what changed · what to reuse or avoid next time.
+- When a video is delivered, write `history/YYYY-MM-DD-v<n>-<short-name>.md` (5–15 lines): brief (product, goal, platforms/lengths) · style (refs, palette, fonts, pacing) · effects/components used or built (with `src/` paths and composition IDs) · user feedback and what changed · what to reuse or avoid next time.
 - Before starting a new video, skim `history/` — when the user says "like the X video", open that file first.
 - Durable preferences that apply to every video go in "Working with the user" above, not only in history.
 
