@@ -5,14 +5,16 @@ Remotion (React) for animation, ffmpeg for audio/encoding, Python tools for anal
 follow its rules (theme object, no linear easing, 5-layer stack, render → inspect frames → fix).
 
 ## Fresh-machine setup (run automatically if anything below is missing)
-1. System tools (Windows): `winget install -e --id OpenJS.NodeJS.LTS`, `winget install -e --id Python.Python.3.11`, `winget install -e --id Gyan.FFmpeg.Essentials`. Open a new shell afterwards so PATH updates.
-2. Python (two venvs — `.venv-df` holds the torch tools, DeepFilterNet + `align.py`, because DeepFilterNet needs numpy 1.x; the rest needs numpy 2):
-   `py -3.11 -m venv .venv` → `.venv\Scripts\pip install -r requirements.txt`
-   `py -3.11 -m venv .venv-df` → `.venv-df\Scripts\pip install -r requirements-denoise.txt`
+0. **Smart App Control must be off** (Windows Security → App & browser control). It blocks unsigned files the pipeline needs — torchaudio and scikit-image DLLs, venv `pip.exe`, Remotion's headless Chrome (render times out "while trying to connect to the browser"). Errors say "An Application Control policy has blocked this file"; blocked paths are in the `Microsoft-Windows-CodeIntegrity/Operational` event log (IDs 3033/3077). Only the user can switch it off; explain that and ask.
+1. System tools (Windows): `winget install -e --id OpenJS.NodeJS.LTS`, `winget install -e --id Python.Python.3.11 --scope user`, `winget install -e --id Gyan.FFmpeg.Essentials`. Skip what is already installed (any recent Node and ffmpeg work; Python must be 3.11 — torch 2.2.2 has no wheels for newer). Open a new shell afterwards so PATH updates.
+2. Python (two venvs — `.venv-df` holds the torch tools, DeepFilterNet + `align.py`, because DeepFilterNet needs numpy 1.x; the rest needs numpy 2). Always call pip as `python -m pip` (exe launchers can be blocked):
+   `py -3.11 -m venv .venv` → `.venv\Scripts\python -m pip install -r requirements.txt`
+   `py -3.11 -m venv .venv-df` → `.venv-df\Scripts\python -m pip install -r requirements-denoise.txt`
 3. Node: `npm ci` (exact versions from package-lock.json). An esbuild "allow-scripts" warning is harmless.
-4. Verify: `npx remotion render src/index.ts SmokeTest out/smoketest.mp4`. First use downloads models once, outside this folder (Remotion browser, MMS aligner ~1.2 GB, rembg ~170 MB, DeepFilterNet ~8 MB).
-- `.venv/`, `.venv-df/` and `node_modules/` never travel between PCs — always rebuild them. (A full rebuild from a clean copy has not been tested end to end yet — each piece was verified separately; on the first new PC, run all four steps and fix anything that breaks.)
-- When adding a Python package: install it, run `pip check`, then pin it in the matching requirements file.
+4. Verify: `npx remotion render src/index.ts SmokeTest out/smoketest.mp4`, then pre-download the models (outside this folder): `.venv-df\Scripts\python -c "from torchaudio.pipelines import MMS_FA as b; b.get_model()"` (MMS aligner ~1.2 GB), `.venv-df\Scripts\python -c "from df.enhance import init_df; init_df()"` (DeepFilterNet ~8 MB), `.venv\Scripts\python -c "from rembg import new_session; new_session('isnet-general-use')"` (rembg ~170 MB). The first render downloads Remotion's headless Chrome (~131 MB).
+- `.venv/`, `.venv-df/` and `node_modules/` never travel between PCs — always rebuild them. Full rebuild verified end to end on the second PC (2026-12-07): ~2.3 GB download in total.
+- When adding a Python package: install it, run `python -m pip check`, then pin it in the matching requirements file.
+- Git on a new PC: if `git commit` says "Author identity unknown", set `user.name`/`user.email` for this repo to the identity of earlier commits (`git log -1 --format="%an <%ae>"`). If push gets 403 because the PC is signed in to a different GitHub account (often via `gh` as credential helper), give this repo its own login: `git config --local credential.https://github.com.helper ""`, `--add … manager`, `credential.https://github.com.username <owner>`; the user then runs `git push` once in their own terminal to sign in (Claude's shell can't show the sign-in window).
 - The `remotion-motion-graphics` skill comes from the user's Claude account (plugin), not this folder. If it's missing, ask the user to sign in with that account; meanwhile follow the rules summarized at the top.
 
 ## Folders — one numbered folder per video
@@ -88,6 +90,7 @@ All paths below are for video `<n>`.
 - Something on this PC deleted `%LOCALAPPDATA%\Microsoft\WinGet\Packages` mid-session. If ffmpeg "cannot find the path", reinstall it with winget.
 - An interrupted pip uninstall leaves `~name` folders in site-packages (e.g. `~umpy`) that crash later installs with "BadMetadata" — delete them.
 - The session scratchpad can be wiped mid-task: keep test files in `work/_test/` and delete afterwards.
+- Second PC (Windows user ZARGON, 2026-12): Smart App Control was on and had to be turned off; Node 26 and ffmpeg 9.1 full build were preinstalled and work.
 - Original PC: i5-11400H, 8 GB RAM, RTX 3050 Ti Laptop (4 GB VRAM, currently unused — all tools run on CPU). Close other apps for heavy models.
 
 ## Notes
