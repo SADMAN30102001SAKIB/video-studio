@@ -5,7 +5,7 @@ Remotion (React) for animation, ffmpeg for audio/encoding, Python tools for anal
 follow its rules (theme object, no linear easing, 5-layer stack, render → inspect frames → fix).
 
 ## Fresh-machine setup (run automatically if anything below is missing)
-0. **Smart App Control must be off** (Windows Security → App & browser control). It blocks unsigned files the pipeline needs — torchaudio and scikit-image DLLs, venv `pip.exe`, Remotion's headless Chrome (render times out "while trying to connect to the browser"). Errors say "An Application Control policy has blocked this file"; blocked paths are in the `Microsoft-Windows-CodeIntegrity/Operational` event log (IDs 3033/3077). Only the user can switch it off; explain that and ask.
+0. **Smart App Control must be off** (Windows Security → App & browser control) — it blocks torchaudio/scikit-image DLLs, venv `pip.exe` and Remotion's headless Chrome ("An Application Control policy has blocked this file", or render timing out connecting to the browser). Only the user can switch it off; explain and ask.
 1. System tools (Windows): `winget install -e --id OpenJS.NodeJS.LTS`, `winget install -e --id Python.Python.3.11 --scope user`, `winget install -e --id Gyan.FFmpeg.Essentials`. Skip what is already installed (any recent Node and ffmpeg work; Python must be 3.11 — torch 2.2.2 has no wheels for newer). Open a new shell afterwards so PATH updates.
 2. Python (two venvs — `.venv-df` holds the torch tools, DeepFilterNet + `align.py`, because DeepFilterNet needs numpy 1.x; the rest needs numpy 2). Always call pip as `python -m pip` (exe launchers can be blocked):
    `py -3.11 -m venv .venv` → `.venv\Scripts\python -m pip install -r requirements.txt`
@@ -31,9 +31,10 @@ Every new video gets the next number `<n>` (1, 2, 3 …) and keeps all its files
 | `public/<n>/` | Only processed assets that video actually uses (`staticFile("<n>/vo.wav")`) |
 | `work/<n>/` | Generated analysis: captions JSON, beat grids, reference shot stills, test frames |
 | `out/<n>/` | Renders |
-| `src/` | Remotion: `theme.ts` → `Root.tsx` → `videos/v<n>/` (that video's scenes + its `<Composition>`s, IDs prefixed `V<n>-`, e.g. `V2-Reel`) → shared `components/` |
+| `src/` | Remotion: `theme.ts` → `Root.tsx` (auto-loads every `videos/v<n>/index.tsx` — never edit it per video) → `videos/v<n>/` (that video's scenes; `index.tsx` default-exports a component returning its `<Composition>`s, IDs prefixed `V<n>-`, e.g. `V2-Reel`) → shared `components/` |
 - Tools find the video number from the path they are given (`inputs/<n>/…` or `public/<n>/…`, via `tools/video_paths.py`) and write to `work/<n>/` or `public/<n>/` on their own; they refuse a path without a number.
 - When the user says "video 2" or "folder 2", that means `inputs/2/`. Reusable pieces built for one video go to shared `src/components/` / `tools/`, never inside `videos/v<n>/`.
+- **Parallel chats** (one chat per video, 2–3 at once): touch only your video's `inputs/<n>`, `public/<n>`, `work/<n>`, `out/<n>`, `src/videos/v<n>/`, `history/` file. Shared files (`src/components/`, `tools/`, `theme.ts`, `CLAUDE.md`) may be edited by another chat — if the user has other video chats open, build new/changed pieces inside `videos/v<n>/` and move them to shared folders after delivery, re-reading the shared file first. Run alignment and renders one at a time across chats (8 GB RAM); give each Studio its own port (`npm run studio -- --port 3001`). Commit only your own paths (`git add <paths>`, never `-A`).
 | `tools/` | Python helpers — run from the repo root with `.venv\Scripts\python`, except `align.py` → `.venv-df\Scripts\python` |
 | `history/` | One notes file per finished video (committed to git) — see "Video history" |
 
@@ -44,7 +45,7 @@ All paths below are for video `<n>`.
 3. **Word timing** — `.venv-df\Scripts\python tools/align.py public/<n>/vo.wav inputs/<n>/script/script.txt` → `work/<n>/vo.captions.json` (feeds `@remotion/captions`; align scenes to word `startMs`).
    - Forced alignment (Meta MMS via torchaudio): caption text = the script verbatim; on Bangla 87% of words within 1 frame, 95% within 2; ~1× real time on CPU.
    - Script = plain UTF-8 text of exactly what is spoken (remove stage directions). Scripts always arrive as **UTF-8 Unicode .txt** (the user's format is verified to work). If text ever looks like `Avgvi †mvbvi`, it was typed in Bijoy (non-Unicode) — ask the user for a Unicode version. Mixed Bangla+English works (English words score lower, 0.25–0.75 — normal). Digits take the gap between neighbours; write numbers as Bangla words if they must land exactly.
-   - **Mismatch check — always read it.** It prints "Recording matches the script." or writes `work/<n>/<audio>.mismatch.txt` with timestamps of changed/skipped words or unscripted speech. Ask the user what they actually said there, fix the script, re-align until it matches — captions must never show words that weren't spoken. Verified on real voices (8 FLEURS Bengali speakers: 0 false alarms; skipped line, whole-sentence ad-lib, 3 extra words mid-sentence, 3 changed words and 1 changed word all caught at the right spot) and on TTS. Detection uses letters the model hears (not loudness — breaths/noise caused false alarms) plus abnormal word stretch. Misses by design: a 1-word ad-lib or filler. Not yet tested on the user's own voice/mic — if it gives false alarms, tune thresholds in align.py and note it here.
+   - **Mismatch check — always read it.** It prints "Recording matches the script." or writes `work/<n>/<audio>.mismatch.txt` with timestamps of changed/skipped words or unscripted speech. Ask the user what they actually said there, fix the script, re-align until it matches — captions must never show words that weren't spoken. Verified on 8 real Bengali voices (0 false alarms, skips/ad-libs/changed words caught); misses a 1-word ad-lib or filler by design. Not yet tested on the user's own voice/mic — if it gives false alarms, tune thresholds in align.py and note it here.
 4. **Beat grid** — `python tools/beats.py inputs/<n>/music/<track>.mp3` → `work/<n>/<track>.beats.json`: BPM, frames/beat, beat frames for cuts. It always returns a BPM, even for ambient/beatless or tempo-changing music — listen-check: if the track has no clear steady beat, ignore the grid and time cuts to the voice (word timings) instead.
 5. **Cutouts** — `python tools/cutout.py inputs/<n>/images/` → transparent PNGs in `public/<n>/cutouts/`. No upscaler: if an image is smaller than its on-screen size, ask the user for a larger version.
    **Video clips** — normalise every phone/camera clip before use (fixes variable frame rate and HEVC; verified): `ffmpeg -i in.mov -r 30 -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac public/<n>/clip.mp4`. HDR clips (iPhone default) are NOT handled: zscale tone-mapping failed ("no path between colorspaces") on the installed ffmpeg in a synthetic test. Best fix: user records with HDR off (iPhone: Settings → Camera → Formats → HDR Video off). If an HDR clip arrives, solve tone-mapping on that real file and update this line.
@@ -86,11 +87,9 @@ All paths below are for video `<n>`.
 
 ## Lessons (verified on this setup)
 - Whisper was tested and removed: unusable for Bangla (`small` writes Hindi script; `large-v3-turbo` 11–27% word accuracy, drops ~⅓ of words, even on GPU). Don't reinstall it — `align.py` covers timing since every video has a script.
-- edge-tts WordBoundary offsets run ~100 ms early vs the decoded MP3 (they ignore MP3 padding) — don't use them as timing ground truth.
 - Something on this PC deleted `%LOCALAPPDATA%\Microsoft\WinGet\Packages` mid-session. If ffmpeg "cannot find the path", reinstall it with winget.
 - An interrupted pip uninstall leaves `~name` folders in site-packages (e.g. `~umpy`) that crash later installs with "BadMetadata" — delete them.
 - The session scratchpad can be wiped mid-task: keep test files in `work/_test/` and delete afterwards.
-- Second PC (Windows user ZARGON, 2026-12): Smart App Control was on and had to be turned off; Node 26 and ffmpeg 9.1 full build were preinstalled and work.
 - Original PC: i5-11400H, 8 GB RAM, RTX 3050 Ti Laptop (4 GB VRAM, currently unused — all tools run on CPU). Close other apps for heavy models.
 
 ## Notes
