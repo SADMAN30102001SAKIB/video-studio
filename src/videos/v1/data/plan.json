@@ -1,0 +1,101 @@
+{
+ "fps": 60,
+ "durationMs": 29582,
+ "audio": "1/vo.wav",
+ "captions": "work/1/vo.captions.json",
+ "srt": "inputs/1/audio SRT/audio.srt",
+ "mismatch": "work/1/vo.mismatch.txt",
+ "leadFrames": 8,
+ "transitionFrames": 18,
+ "maxWordsPerPhrase": 5,
+ "maxCharsPerPhrase": 26,
+ "breakBefore": ["অথবা", "অ্যান্ড", "বাট", "তো", "সো", "তারপর", "দেন", "এখন", "যারা", "যারাই", "তাদের"],
+ "keepTogether": ["সব কিছু", "মিস করে", "কাজ করবে", "চলে আসবে", "পেয়ে যাবেন", "বুক করাটা", "দেখতে পায়"],
+ "pauseBreakMs": 220,
+ "tailMs": 150,
+ "keywords": ["অফার", "ডিসকাউন্ট", "ওয়েবসাইটের", "ভিজিটরকে", "অ্যানাউন্সমেন্ট", "পপআপ", "ব্যানারে", "কুল", "ইম্পর্ট্যান্ট", "মিস", "এভেইলেবল", "ইকোসিস্টেমের", "মিটিং"],
+ "scenes": [
+  {"id": "S1", "mode": "split", "fromWord": 1, "graphic": "OfferBadges", "transition": "cut",
+   "transitionDesc": "Opens directly on the split layout; first badge springs in on 'অফার'.",
+   "graphicsDesc": "Reference-style tilted badges on the green backdrop: a lime 'NEW OFFER' badge, then a white 'DISCOUNT' badge with a lime NEW star and a lime price-tag icon with %.",
+   "reason": "Hook: the speaker's face establishes who is talking while the top half names the two things he lists (offer, discount).",
+   "cues": [
+    {"id": "offerBadge", "word": 4, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.35, "desc": "'NEW OFFER' badge springs in (tilted, overshoot)"},
+    {"id": "discountBadge", "word": 9, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.35, "desc": "'DISCOUNT' badge + % tag spring in"}
+   ]},
+  {"id": "S2", "mode": "graphics", "fromWord": 11, "graphic": "WebsiteVisitors", "transition": "layout",
+   "transitionDesc": "Face panel slides down out of frame (18 frames, ease in-out); graphics take the full frame.",
+   "graphicsDesc": "Headline 'Show it to Every Visitor' (lime keyword), an animated browser window of a generic store with the offer card inside, then visitor avatars flowing into the site.",
+   "reason": "Explains the goal (whole website, all visitors) — a website + audience visual needs the full frame.",
+   "sfx": [{"file": "whoosh.wav", "atScene": true, "volume": 0.22}],
+   "cues": [
+    {"id": "headline", "word": 13, "offsetMs": -50, "desc": "Headline words rise in (staggered)"},
+    {"id": "browser", "word": 14, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.3, "desc": "Browser window builds (frame, then content rows stagger)"},
+    {"id": "visitors", "word": 16, "offsetMs": -50, "sfx": "tick.wav", "volume": 0.3, "desc": "Visitor avatars stream into the browser one by one"}
+   ]},
+  {"id": "S3", "mode": "face", "fromWord": 19, "graphic": "none", "transition": "layout",
+   "transitionDesc": "Face panel rises to full frame (18 frames, ease in-out) with a slow push-in.",
+   "graphicsDesc": "None — speaker only, subtitles lower third.",
+   "reason": "Direct explanation to camera ('everyone who enters should at least see this') — the speaker's presence carries it.",
+   "cues": []},
+  {"id": "S4", "mode": "split", "fromWord": 38, "graphic": "AnnouncementCard", "transition": "layout",
+   "transitionDesc": "Face panel shrinks to the bottom half; feature card enters in the top half.",
+   "graphicsDesc": "White UI card 'Announcement' feature (megaphone icon, FEATURE label) springs in on the word; a lime 'Works great' check pill follows on 'ভালো'.",
+   "reason": "Introduces the product feature by name while the speaker keeps vouching for it.",
+   "cues": [
+    {"id": "announceCard", "word": 40, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.35, "desc": "'Announcement' feature card springs in"},
+    {"id": "worksGreat", "word": 43, "offsetMs": -50, "sfx": "tick.wav", "volume": 0.3, "desc": "'Works great' check pill pops under the card"}
+   ]},
+  {"id": "S5", "mode": "graphics", "fromWord": 46, "graphic": "AnnouncementDemo", "transition": "layout",
+   "transitionDesc": "Face slides out; full-frame demo.",
+   "graphicsDesc": "Illustrative flow (not a real screen recording): an 'Announcement' composer — text is typed in, Publish is clicked — then a store website where visitors arrive, a pop-up appears on 'পপআপ' and a top banner slides in on 'ব্যানারে'.",
+   "reason": "Demonstrates how the feature works step by step — a software flow needs the whole frame.",
+   "sfx": [{"file": "whoosh.wav", "atScene": true, "volume": 0.22}],
+   "cues": [
+    {"id": "composer", "word": 46, "offsetMs": 0, "desc": "Composer panel enters"},
+    {"id": "typing", "word": 49, "offsetMs": -50, "sfx": "click.wav", "volume": 0.3, "desc": "Message is typed into the field"},
+    {"id": "publish", "word": 52, "offsetMs": -50, "sfx": "click.wav", "volume": 0.45, "desc": "Cursor presses 'Publish'"},
+    {"id": "siteView", "word": 54, "offsetMs": -50, "desc": "View moves to the store website; visitors arrive"},
+    {"id": "popup", "word": 59, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.4, "desc": "Announcement pop-up springs up over the site"},
+    {"id": "banner", "word": 64, "offsetMs": -50, "sfx": "tick.wav", "volume": 0.35, "desc": "Top announcement banner slides down"}
+   ]},
+  {"id": "S6", "mode": "split", "fromWord": 66, "graphic": "CoolImportant", "transition": "layout",
+   "transitionDesc": "Face rises back into the bottom half; feature card re-enters top.",
+   "graphicsDesc": "The 'Announcement' card centred; tilted 'COOL FEATURE' (lime) and 'IMPORTANT' (white, NEW star) badges pop around it on the spoken words.",
+   "reason": "Speaker gives his opinion (cool, important) — face stays visible, badges underline the two claims.",
+   "cues": [
+    {"id": "card", "word": 68, "offsetMs": -50, "desc": "Feature card enters"},
+    {"id": "coolBadge", "word": 71, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.35, "desc": "'COOL FEATURE' badge springs in"},
+    {"id": "importantBadge", "word": 76, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.35, "desc": "'IMPORTANT' badge springs in"}
+   ]},
+  {"id": "S7", "mode": "split", "fromWord": 79, "graphic": "MissedAvailable", "transition": "swap",
+   "transitionDesc": "Layout stays split; top graphic swaps (old card exits up, new card rises in).",
+   "graphicsDesc": "Checklist card 'Most e-commerce stores' with generic rows; the Announcement row gets a red cross + strike on 'মিস'. On 'আমাদের' the card header flips to 'With us'; on 'এভেইলেবল' the cross turns into a green check and an 'AVAILABLE' stamp lands.",
+   "reason": "Problem → solution contrast; both the speaker and the visual matter.",
+   "cues": [
+    {"id": "listCard", "word": 79, "offsetMs": 0, "desc": "Checklist card rises in, rows stagger"},
+    {"id": "missed", "word": 81, "offsetMs": -50, "sfx": "tick.wav", "volume": 0.3, "desc": "Red cross + strike-through on the Announcement row"},
+    {"id": "withUs", "word": 87, "offsetMs": -50, "desc": "Card header flips to 'With us'"},
+    {"id": "available", "word": 92, "offsetMs": -50, "sfx": "chime.wav", "volume": 0.3, "desc": "Cross turns into a check, 'AVAILABLE' stamp lands"}
+   ]},
+  {"id": "S8", "mode": "graphics", "fromWord": 94, "graphic": "Ecosystem", "transition": "wipe",
+   "transitionDesc": "Lime panel wipes up over the frame and off the top (reference transition); the full-frame ecosystem is revealed behind it.",
+   "graphicsDesc": "Network diagram: a central hub, then nodes for things named in the video (Website, Offers, Discounts, Announcement, Pop-up, Banner) connect to it; headline 'E-commerce Ecosystem'.",
+   "reason": "'Everything inside our ecosystem' is a systems concept — needs the full frame.",
+   "sfx": [{"file": "whoosh.wav", "atScene": true, "volume": 0.25, "preFrames": 8}, {"file": "thump.wav", "atScene": true, "volume": 0.3, "preFrames": 0}],
+   "cues": [
+    {"id": "hub", "word": 97, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.3, "desc": "Central hub springs in"},
+    {"id": "nodes", "word": 98, "offsetMs": -50, "desc": "Six feature nodes orbit in (staggered 5 frames)"},
+    {"id": "headline", "word": 103, "offsetMs": -50, "desc": "'E-commerce Ecosystem' headline rises in"},
+    {"id": "links", "word": 104, "offsetMs": -50, "sfx": "tick.wav", "volume": 0.25, "desc": "Connection lines light up lime"}
+   ]},
+  {"id": "S9", "mode": "face", "fromWord": 106, "graphic": "BookMeeting", "transition": "layout",
+   "transitionDesc": "Face rises to full frame for the call to action.",
+   "graphicsDesc": "Speaker full frame; a lime 'Book a Meeting' button springs up on 'মিটিং' and is pressed on 'বুক'.",
+   "reason": "Call to action — direct, personal, speaker-led.",
+   "cues": [
+    {"id": "ctaButton", "word": 113, "offsetMs": -50, "sfx": "pop.wav", "volume": 0.35, "desc": "'Book a Meeting' button springs in"},
+    {"id": "ctaPress", "word": 114, "offsetMs": -50, "sfx": "chime.wav", "volume": 0.3, "desc": "Button press + glow pulse"}
+   ]}
+ ]
+}

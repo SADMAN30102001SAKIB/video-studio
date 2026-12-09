@@ -1,0 +1,2347 @@
+{
+ "fps": 60,
+ "durationMs": 29582,
+ "durationInFrames": 1775,
+ "transitionFrames": 18,
+ "audio": "1/vo.wav",
+ "words": [
+  {
+   "i": 1,
+   "text": "সো",
+   "startMs": 40,
+   "endMs": 120,
+   "startFrame": 2,
+   "endFrame": 7,
+   "confidence": 0.53,
+   "keyword": false
+  },
+  {
+   "i": 2,
+   "text": "নতুন",
+   "startMs": 220,
+   "endMs": 440,
+   "startFrame": 13,
+   "endFrame": 26,
+   "confidence": 0.96,
+   "keyword": false
+  },
+  {
+   "i": 3,
+   "text": "কোনো",
+   "startMs": 460,
+   "endMs": 580,
+   "startFrame": 27,
+   "endFrame": 34,
+   "confidence": 0.75,
+   "keyword": false
+  },
+  {
+   "i": 4,
+   "text": "অফার",
+   "startMs": 620,
+   "endMs": 821,
+   "startFrame": 37,
+   "endFrame": 49,
+   "confidence": 0.78,
+   "keyword": true
+  },
+  {
+   "i": 5,
+   "text": "আসছে",
+   "startMs": 841,
+   "endMs": 1101,
+   "startFrame": 50,
+   "endFrame": 66,
+   "confidence": 0.54,
+   "keyword": false
+  },
+  {
+   "i": 6,
+   "text": "অথবা",
+   "startMs": 1121,
+   "endMs": 1341,
+   "startFrame": 67,
+   "endFrame": 80,
+   "confidence": 0.66,
+   "keyword": false
+  },
+  {
+   "i": 7,
+   "text": "নতুন",
+   "startMs": 1341,
+   "endMs": 1541,
+   "startFrame": 80,
+   "endFrame": 92,
+   "confidence": 0.9,
+   "keyword": false
+  },
+  {
+   "i": 8,
+   "text": "কোনো",
+   "startMs": 1541,
+   "endMs": 1641,
+   "startFrame": 92,
+   "endFrame": 98,
+   "confidence": 0.77,
+   "keyword": false
+  },
+  {
+   "i": 9,
+   "text": "ডিসকাউন্ট",
+   "startMs": 1641,
+   "endMs": 2042,
+   "startFrame": 98,
+   "endFrame": 122,
+   "confidence": 0.45,
+   "keyword": true
+  },
+  {
+   "i": 10,
+   "text": "দিয়েছেন।",
+   "startMs": 2042,
+   "endMs": 2342,
+   "startFrame": 122,
+   "endFrame": 140,
+   "confidence": 0.79,
+   "keyword": false
+  },
+  {
+   "i": 11,
+   "text": "এখন",
+   "startMs": 2422,
+   "endMs": 2642,
+   "startFrame": 145,
+   "endFrame": 158,
+   "confidence": 0.92,
+   "keyword": false
+  },
+  {
+   "i": 12,
+   "text": "চাচ্ছেন",
+   "startMs": 2642,
+   "endMs": 2982,
+   "startFrame": 158,
+   "endFrame": 178,
+   "confidence": 0.88,
+   "keyword": false
+  },
+  {
+   "i": 13,
+   "text": "পুরো",
+   "startMs": 3082,
+   "endMs": 3302,
+   "startFrame": 184,
+   "endFrame": 198,
+   "confidence": 0.85,
+   "keyword": false
+  },
+  {
+   "i": 14,
+   "text": "ওয়েবসাইটের",
+   "startMs": 3342,
+   "endMs": 3783,
+   "startFrame": 200,
+   "endFrame": 226,
+   "confidence": 0.53,
+   "keyword": false
+  },
+  {
+   "i": 15,
+   "text": "সকল",
+   "startMs": 3803,
+   "endMs": 4103,
+   "startFrame": 228,
+   "endFrame": 246,
+   "confidence": 0.99,
+   "keyword": false
+  },
+  {
+   "i": 16,
+   "text": "ভিজিটরকে",
+   "startMs": 4123,
+   "endMs": 4523,
+   "startFrame": 247,
+   "endFrame": 271,
+   "confidence": 0.49,
+   "keyword": true
+  },
+  {
+   "i": 17,
+   "text": "দেখানোর",
+   "startMs": 4643,
+   "endMs": 4964,
+   "startFrame": 278,
+   "endFrame": 297,
+   "confidence": 0.78,
+   "keyword": false
+  },
+  {
+   "i": 18,
+   "text": "জন্য।",
+   "startMs": 4964,
+   "endMs": 5124,
+   "startFrame": 297,
+   "endFrame": 307,
+   "confidence": 0.72,
+   "keyword": false
+  },
+  {
+   "i": 19,
+   "text": "যারাই",
+   "startMs": 5204,
+   "endMs": 5504,
+   "startFrame": 312,
+   "endFrame": 330,
+   "confidence": 0.94,
+   "keyword": false
+  },
+  {
+   "i": 20,
+   "text": "ওয়েবসাইটে",
+   "startMs": 5544,
+   "endMs": 5924,
+   "startFrame": 332,
+   "endFrame": 355,
+   "confidence": 0.47,
+   "keyword": false
+  },
+  {
+   "i": 21,
+   "text": "ঢুকবে",
+   "startMs": 5924,
+   "endMs": 6145,
+   "startFrame": 355,
+   "endFrame": 368,
+   "confidence": 0.4,
+   "keyword": false
+  },
+  {
+   "i": 22,
+   "text": "তারা",
+   "startMs": 6185,
+   "endMs": 6385,
+   "startFrame": 371,
+   "endFrame": 383,
+   "confidence": 0.91,
+   "keyword": false
+  },
+  {
+   "i": 23,
+   "text": "যেন",
+   "startMs": 6405,
+   "endMs": 6525,
+   "startFrame": 384,
+   "endFrame": 391,
+   "confidence": 0.47,
+   "keyword": false
+  },
+  {
+   "i": 24,
+   "text": "এই",
+   "startMs": 6585,
+   "endMs": 6625,
+   "startFrame": 395,
+   "endFrame": 397,
+   "confidence": 0.47,
+   "keyword": false
+  },
+  {
+   "i": 25,
+   "text": "জিনিসটা",
+   "startMs": 6625,
+   "endMs": 6925,
+   "startFrame": 397,
+   "endFrame": 415,
+   "confidence": 0.78,
+   "keyword": false
+  },
+  {
+   "i": 26,
+   "text": "দেখতে",
+   "startMs": 6925,
+   "endMs": 7145,
+   "startFrame": 415,
+   "endFrame": 428,
+   "confidence": 0.98,
+   "keyword": false
+  },
+  {
+   "i": 27,
+   "text": "পায়",
+   "startMs": 7185,
+   "endMs": 7345,
+   "startFrame": 431,
+   "endFrame": 440,
+   "confidence": 0.59,
+   "keyword": false
+  },
+  {
+   "i": 28,
+   "text": "অন্তত।",
+   "startMs": 7365,
+   "endMs": 7546,
+   "startFrame": 441,
+   "endFrame": 452,
+   "confidence": 0.55,
+   "keyword": false
+  },
+  {
+   "i": 29,
+   "text": "তো",
+   "startMs": 7566,
+   "endMs": 7626,
+   "startFrame": 453,
+   "endFrame": 457,
+   "confidence": 0.5,
+   "keyword": false
+  },
+  {
+   "i": 30,
+   "text": "এই",
+   "startMs": 7646,
+   "endMs": 7706,
+   "startFrame": 458,
+   "endFrame": 462,
+   "confidence": 0.57,
+   "keyword": false
+  },
+  {
+   "i": 31,
+   "text": "জিনিসটা",
+   "startMs": 7706,
+   "endMs": 8086,
+   "startFrame": 462,
+   "endFrame": 485,
+   "confidence": 0.72,
+   "keyword": false
+  },
+  {
+   "i": 32,
+   "text": "যারা",
+   "startMs": 8246,
+   "endMs": 8446,
+   "startFrame": 494,
+   "endFrame": 506,
+   "confidence": 0.99,
+   "keyword": false
+  },
+  {
+   "i": 33,
+   "text": "ট্রাই",
+   "startMs": 8446,
+   "endMs": 8606,
+   "startFrame": 506,
+   "endFrame": 516,
+   "confidence": 0.86,
+   "keyword": false
+  },
+  {
+   "i": 34,
+   "text": "করতেছেন",
+   "startMs": 8646,
+   "endMs": 9027,
+   "startFrame": 518,
+   "endFrame": 541,
+   "confidence": 0.62,
+   "keyword": false
+  },
+  {
+   "i": 35,
+   "text": "তাদের",
+   "startMs": 9027,
+   "endMs": 9187,
+   "startFrame": 541,
+   "endFrame": 551,
+   "confidence": 0.92,
+   "keyword": false
+  },
+  {
+   "i": 36,
+   "text": "জন্য",
+   "startMs": 9187,
+   "endMs": 9327,
+   "startFrame": 551,
+   "endFrame": 559,
+   "confidence": 0.97,
+   "keyword": false
+  },
+  {
+   "i": 37,
+   "text": "কিন্তু",
+   "startMs": 9347,
+   "endMs": 9527,
+   "startFrame": 560,
+   "endFrame": 571,
+   "confidence": 0.99,
+   "keyword": false
+  },
+  {
+   "i": 38,
+   "text": "আমাদের",
+   "startMs": 9547,
+   "endMs": 9807,
+   "startFrame": 572,
+   "endFrame": 588,
+   "confidence": 0.77,
+   "keyword": false
+  },
+  {
+   "i": 39,
+   "text": "এই",
+   "startMs": 9807,
+   "endMs": 9867,
+   "startFrame": 588,
+   "endFrame": 592,
+   "confidence": 0.0,
+   "keyword": false
+  },
+  {
+   "i": 40,
+   "text": "অ্যানাউন্সমেন্ট",
+   "startMs": 9887,
+   "endMs": 10488,
+   "startFrame": 593,
+   "endFrame": 629,
+   "confidence": 0.69,
+   "keyword": true
+  },
+  {
+   "i": 41,
+   "text": "ফিচারটা",
+   "startMs": 10488,
+   "endMs": 10848,
+   "startFrame": 629,
+   "endFrame": 650,
+   "confidence": 0.73,
+   "keyword": false
+  },
+  {
+   "i": 42,
+   "text": "খুবই",
+   "startMs": 11048,
+   "endMs": 11288,
+   "startFrame": 662,
+   "endFrame": 677,
+   "confidence": 0.84,
+   "keyword": false
+  },
+  {
+   "i": 43,
+   "text": "ভালো",
+   "startMs": 11368,
+   "endMs": 11589,
+   "startFrame": 682,
+   "endFrame": 695,
+   "confidence": 0.95,
+   "keyword": false
+  },
+  {
+   "i": 44,
+   "text": "কাজ",
+   "startMs": 11629,
+   "endMs": 11869,
+   "startFrame": 697,
+   "endFrame": 712,
+   "confidence": 0.96,
+   "keyword": false
+  },
+  {
+   "i": 45,
+   "text": "করবে।",
+   "startMs": 11869,
+   "endMs": 12089,
+   "startFrame": 712,
+   "endFrame": 725,
+   "confidence": 0.91,
+   "keyword": false
+  },
+  {
+   "i": 46,
+   "text": "আপনি",
+   "startMs": 12249,
+   "endMs": 12429,
+   "startFrame": 734,
+   "endFrame": 745,
+   "confidence": 0.91,
+   "keyword": false
+  },
+  {
+   "i": 47,
+   "text": "জাস্ট",
+   "startMs": 12449,
+   "endMs": 12649,
+   "startFrame": 746,
+   "endFrame": 758,
+   "confidence": 0.26,
+   "keyword": false
+  },
+  {
+   "i": 48,
+   "text": "ওখানে",
+   "startMs": 12649,
+   "endMs": 12850,
+   "startFrame": 758,
+   "endFrame": 771,
+   "confidence": 0.82,
+   "keyword": false
+  },
+  {
+   "i": 49,
+   "text": "লিখে",
+   "startMs": 12910,
+   "endMs": 13050,
+   "startFrame": 774,
+   "endFrame": 783,
+   "confidence": 0.95,
+   "keyword": false
+  },
+  {
+   "i": 50,
+   "text": "দিলেন",
+   "startMs": 13070,
+   "endMs": 13270,
+   "startFrame": 784,
+   "endFrame": 796,
+   "confidence": 0.73,
+   "keyword": false
+  },
+  {
+   "i": 51,
+   "text": "একটা,",
+   "startMs": 13270,
+   "endMs": 13450,
+   "startFrame": 796,
+   "endFrame": 807,
+   "confidence": 0.51,
+   "keyword": false
+  },
+  {
+   "i": 52,
+   "text": "দেন",
+   "startMs": 13450,
+   "endMs": 13550,
+   "startFrame": 807,
+   "endFrame": 813,
+   "confidence": 0.52,
+   "keyword": false
+  },
+  {
+   "i": 53,
+   "text": "তারপর",
+   "startMs": 13550,
+   "endMs": 13750,
+   "startFrame": 813,
+   "endFrame": 825,
+   "confidence": 0.64,
+   "keyword": false
+  },
+  {
+   "i": 54,
+   "text": "প্রত্যেকজন",
+   "startMs": 13810,
+   "endMs": 14331,
+   "startFrame": 828,
+   "endFrame": 859,
+   "confidence": 0.64,
+   "keyword": false
+  },
+  {
+   "i": 55,
+   "text": "যারা",
+   "startMs": 14331,
+   "endMs": 14511,
+   "startFrame": 859,
+   "endFrame": 870,
+   "confidence": 0.56,
+   "keyword": false
+  },
+  {
+   "i": 56,
+   "text": "ঢুকবে",
+   "startMs": 14511,
+   "endMs": 14731,
+   "startFrame": 870,
+   "endFrame": 883,
+   "confidence": 0.41,
+   "keyword": false
+  },
+  {
+   "i": 57,
+   "text": "তাদের",
+   "startMs": 14771,
+   "endMs": 14931,
+   "startFrame": 886,
+   "endFrame": 895,
+   "confidence": 0.9,
+   "keyword": false
+  },
+  {
+   "i": 58,
+   "text": "কাছে",
+   "startMs": 14931,
+   "endMs": 15111,
+   "startFrame": 895,
+   "endFrame": 906,
+   "confidence": 0.29,
+   "keyword": false
+  },
+  {
+   "i": 59,
+   "text": "পপআপ",
+   "startMs": 15111,
+   "endMs": 15351,
+   "startFrame": 906,
+   "endFrame": 921,
+   "confidence": 0.63,
+   "keyword": true
+  },
+  {
+   "i": 60,
+   "text": "চলে",
+   "startMs": 15351,
+   "endMs": 15512,
+   "startFrame": 921,
+   "endFrame": 930,
+   "confidence": 0.74,
+   "keyword": false
+  },
+  {
+   "i": 61,
+   "text": "আসবে",
+   "startMs": 15552,
+   "endMs": 15752,
+   "startFrame": 933,
+   "endFrame": 945,
+   "confidence": 0.78,
+   "keyword": false
+  },
+  {
+   "i": 62,
+   "text": "অ্যান্ড",
+   "startMs": 15752,
+   "endMs": 15952,
+   "startFrame": 945,
+   "endFrame": 957,
+   "confidence": 0.17,
+   "keyword": false
+  },
+  {
+   "i": 63,
+   "text": "উপরে",
+   "startMs": 15972,
+   "endMs": 16192,
+   "startFrame": 958,
+   "endFrame": 971,
+   "confidence": 0.81,
+   "keyword": false
+  },
+  {
+   "i": 64,
+   "text": "ব্যানারে",
+   "startMs": 16212,
+   "endMs": 16492,
+   "startFrame": 972,
+   "endFrame": 989,
+   "confidence": 0.69,
+   "keyword": true
+  },
+  {
+   "i": 65,
+   "text": "থাকবে।",
+   "startMs": 16512,
+   "endMs": 16752,
+   "startFrame": 990,
+   "endFrame": 1005,
+   "confidence": 0.92,
+   "keyword": false
+  },
+  {
+   "i": 66,
+   "text": "সো",
+   "startMs": 16873,
+   "endMs": 16933,
+   "startFrame": 1012,
+   "endFrame": 1015,
+   "confidence": 0.25,
+   "keyword": false
+  },
+  {
+   "i": 67,
+   "text": "এই",
+   "startMs": 17033,
+   "endMs": 17093,
+   "startFrame": 1021,
+   "endFrame": 1025,
+   "confidence": 0.53,
+   "keyword": false
+  },
+  {
+   "i": 68,
+   "text": "জিনিসটা",
+   "startMs": 17093,
+   "endMs": 17393,
+   "startFrame": 1025,
+   "endFrame": 1043,
+   "confidence": 0.68,
+   "keyword": false
+  },
+  {
+   "i": 69,
+   "text": "কিন্তু",
+   "startMs": 17393,
+   "endMs": 17533,
+   "startFrame": 1043,
+   "endFrame": 1051,
+   "confidence": 0.98,
+   "keyword": false
+  },
+  {
+   "i": 70,
+   "text": "খুবই",
+   "startMs": 17553,
+   "endMs": 17753,
+   "startFrame": 1053,
+   "endFrame": 1065,
+   "confidence": 0.84,
+   "keyword": false
+  },
+  {
+   "i": 71,
+   "text": "কুল",
+   "startMs": 17893,
+   "endMs": 18053,
+   "startFrame": 1073,
+   "endFrame": 1083,
+   "confidence": 0.96,
+   "keyword": true
+  },
+  {
+   "i": 72,
+   "text": "একটা",
+   "startMs": 18073,
+   "endMs": 18274,
+   "startFrame": 1084,
+   "endFrame": 1096,
+   "confidence": 0.78,
+   "keyword": false
+  },
+  {
+   "i": 73,
+   "text": "ফিচার",
+   "startMs": 18274,
+   "endMs": 18554,
+   "startFrame": 1096,
+   "endFrame": 1113,
+   "confidence": 0.57,
+   "keyword": false
+  },
+  {
+   "i": 74,
+   "text": "অ্যান্ড",
+   "startMs": 18574,
+   "endMs": 18774,
+   "startFrame": 1114,
+   "endFrame": 1126,
+   "confidence": 0.16,
+   "keyword": false
+  },
+  {
+   "i": 75,
+   "text": "খুবই",
+   "startMs": 18774,
+   "endMs": 18974,
+   "startFrame": 1126,
+   "endFrame": 1138,
+   "confidence": 0.8,
+   "keyword": false
+  },
+  {
+   "i": 76,
+   "text": "ইম্পর্ট্যান্ট",
+   "startMs": 18994,
+   "endMs": 19555,
+   "startFrame": 1139,
+   "endFrame": 1173,
+   "confidence": 0.23,
+   "keyword": true
+  },
+  {
+   "i": 77,
+   "text": "একটা",
+   "startMs": 19555,
+   "endMs": 19735,
+   "startFrame": 1173,
+   "endFrame": 1184,
+   "confidence": 0.57,
+   "keyword": false
+  },
+  {
+   "i": 78,
+   "text": "ফিচার।",
+   "startMs": 19735,
+   "endMs": 19995,
+   "startFrame": 1184,
+   "endFrame": 1199,
+   "confidence": 0.72,
+   "keyword": false
+  },
+  {
+   "i": 79,
+   "text": "অনেক",
+   "startMs": 20055,
+   "endMs": 20235,
+   "startFrame": 1203,
+   "endFrame": 1214,
+   "confidence": 0.96,
+   "keyword": false
+  },
+  {
+   "i": 80,
+   "text": "ই-কমার্সরাই",
+   "startMs": 20255,
+   "endMs": 20715,
+   "startFrame": 1215,
+   "endFrame": 1242,
+   "confidence": 0.68,
+   "keyword": false
+  },
+  {
+   "i": 81,
+   "text": "মিস",
+   "startMs": 20755,
+   "endMs": 20895,
+   "startFrame": 1245,
+   "endFrame": 1253,
+   "confidence": 0.85,
+   "keyword": true
+  },
+  {
+   "i": 82,
+   "text": "করে",
+   "startMs": 20895,
+   "endMs": 21016,
+   "startFrame": 1253,
+   "endFrame": 1260,
+   "confidence": 0.94,
+   "keyword": false
+  },
+  {
+   "i": 83,
+   "text": "ফেলে",
+   "startMs": 21036,
+   "endMs": 21216,
+   "startFrame": 1262,
+   "endFrame": 1272,
+   "confidence": 0.78,
+   "keyword": false
+  },
+  {
+   "i": 84,
+   "text": "এই",
+   "startMs": 21256,
+   "endMs": 21296,
+   "startFrame": 1275,
+   "endFrame": 1277,
+   "confidence": 0.06,
+   "keyword": false
+  },
+  {
+   "i": 85,
+   "text": "ফিচারটা,",
+   "startMs": 21336,
+   "endMs": 21656,
+   "startFrame": 1280,
+   "endFrame": 1299,
+   "confidence": 0.38,
+   "keyword": false
+  },
+  {
+   "i": 86,
+   "text": "বাট",
+   "startMs": 21656,
+   "endMs": 21816,
+   "startFrame": 1299,
+   "endFrame": 1308,
+   "confidence": 0.29,
+   "keyword": false
+  },
+  {
+   "i": 87,
+   "text": "আমাদের",
+   "startMs": 21836,
+   "endMs": 22076,
+   "startFrame": 1310,
+   "endFrame": 1324,
+   "confidence": 0.81,
+   "keyword": false
+  },
+  {
+   "i": 88,
+   "text": "কাছে",
+   "startMs": 22076,
+   "endMs": 22257,
+   "startFrame": 1324,
+   "endFrame": 1335,
+   "confidence": 0.98,
+   "keyword": false
+  },
+  {
+   "i": 89,
+   "text": "কিন্তু",
+   "startMs": 22277,
+   "endMs": 22437,
+   "startFrame": 1336,
+   "endFrame": 1346,
+   "confidence": 0.96,
+   "keyword": false
+  },
+  {
+   "i": 90,
+   "text": "এই",
+   "startMs": 22477,
+   "endMs": 22517,
+   "startFrame": 1348,
+   "endFrame": 1351,
+   "confidence": 0.51,
+   "keyword": false
+  },
+  {
+   "i": 91,
+   "text": "ফিচারটাও",
+   "startMs": 22517,
+   "endMs": 22937,
+   "startFrame": 1351,
+   "endFrame": 1376,
+   "confidence": 0.92,
+   "keyword": false
+  },
+  {
+   "i": 92,
+   "text": "এভেইলেবল",
+   "startMs": 23057,
+   "endMs": 23437,
+   "startFrame": 1383,
+   "endFrame": 1406,
+   "confidence": 0.55,
+   "keyword": true
+  },
+  {
+   "i": 93,
+   "text": "আছে।",
+   "startMs": 23457,
+   "endMs": 23678,
+   "startFrame": 1407,
+   "endFrame": 1420,
+   "confidence": 0.3,
+   "keyword": false
+  },
+  {
+   "i": 94,
+   "text": "সো",
+   "startMs": 23698,
+   "endMs": 23738,
+   "startFrame": 1421,
+   "endFrame": 1424,
+   "confidence": 0.0,
+   "keyword": false
+  },
+  {
+   "i": 95,
+   "text": "এটা",
+   "startMs": 23838,
+   "endMs": 24018,
+   "startFrame": 1430,
+   "endFrame": 1441,
+   "confidence": 0.96,
+   "keyword": false
+  },
+  {
+   "i": 96,
+   "text": "কিন্তু",
+   "startMs": 24018,
+   "endMs": 24138,
+   "startFrame": 1441,
+   "endFrame": 1448,
+   "confidence": 0.99,
+   "keyword": false
+  },
+  {
+   "i": 97,
+   "text": "সব",
+   "startMs": 24198,
+   "endMs": 24378,
+   "startFrame": 1451,
+   "endFrame": 1462,
+   "confidence": 0.94,
+   "keyword": false
+  },
+  {
+   "i": 98,
+   "text": "কিছু",
+   "startMs": 24378,
+   "endMs": 24538,
+   "startFrame": 1462,
+   "endFrame": 1472,
+   "confidence": 0.46,
+   "keyword": false
+  },
+  {
+   "i": 99,
+   "text": "আপনি",
+   "startMs": 24538,
+   "endMs": 24678,
+   "startFrame": 1472,
+   "endFrame": 1480,
+   "confidence": 0.81,
+   "keyword": false
+  },
+  {
+   "i": 100,
+   "text": "পেয়ে",
+   "startMs": 24698,
+   "endMs": 24818,
+   "startFrame": 1481,
+   "endFrame": 1489,
+   "confidence": 0.23,
+   "keyword": false
+  },
+  {
+   "i": 101,
+   "text": "যাবেন",
+   "startMs": 24818,
+   "endMs": 25079,
+   "startFrame": 1489,
+   "endFrame": 1504,
+   "confidence": 0.78,
+   "keyword": false
+  },
+  {
+   "i": 102,
+   "text": "আমাদের",
+   "startMs": 25259,
+   "endMs": 25539,
+   "startFrame": 1515,
+   "endFrame": 1532,
+   "confidence": 0.95,
+   "keyword": false
+  },
+  {
+   "i": 103,
+   "text": "ই-কমার্স",
+   "startMs": 25579,
+   "endMs": 25879,
+   "startFrame": 1534,
+   "endFrame": 1552,
+   "confidence": 0.64,
+   "keyword": false
+  },
+  {
+   "i": 104,
+   "text": "ইকোসিস্টেমের",
+   "startMs": 25879,
+   "endMs": 26360,
+   "startFrame": 1552,
+   "endFrame": 1581,
+   "confidence": 0.54,
+   "keyword": true
+  },
+  {
+   "i": 105,
+   "text": "মধ্যেই।",
+   "startMs": 26360,
+   "endMs": 26640,
+   "startFrame": 1581,
+   "endFrame": 1598,
+   "confidence": 0.92,
+   "keyword": false
+  },
+  {
+   "i": 106,
+   "text": "সো",
+   "startMs": 26820,
+   "endMs": 26900,
+   "startFrame": 1609,
+   "endFrame": 1614,
+   "confidence": 0.4,
+   "keyword": false
+  },
+  {
+   "i": 107,
+   "text": "দেরি",
+   "startMs": 27220,
+   "endMs": 27360,
+   "startFrame": 1633,
+   "endFrame": 1641,
+   "confidence": 0.65,
+   "keyword": false
+  },
+  {
+   "i": 108,
+   "text": "না",
+   "startMs": 27400,
+   "endMs": 27520,
+   "startFrame": 1644,
+   "endFrame": 1651,
+   "confidence": 0.84,
+   "keyword": false
+  },
+  {
+   "i": 109,
+   "text": "করে",
+   "startMs": 27520,
+   "endMs": 27661,
+   "startFrame": 1651,
+   "endFrame": 1659,
+   "confidence": 0.99,
+   "keyword": false
+  },
+  {
+   "i": 110,
+   "text": "এখনই",
+   "startMs": 27721,
+   "endMs": 27921,
+   "startFrame": 1663,
+   "endFrame": 1675,
+   "confidence": 0.85,
+   "keyword": false
+  },
+  {
+   "i": 111,
+   "text": "কিন্তু",
+   "startMs": 27961,
+   "endMs": 28161,
+   "startFrame": 1677,
+   "endFrame": 1689,
+   "confidence": 0.98,
+   "keyword": false
+  },
+  {
+   "i": 112,
+   "text": "একটা",
+   "startMs": 28181,
+   "endMs": 28401,
+   "startFrame": 1690,
+   "endFrame": 1704,
+   "confidence": 0.94,
+   "keyword": false
+  },
+  {
+   "i": 113,
+   "text": "মিটিং",
+   "startMs": 28401,
+   "endMs": 28701,
+   "startFrame": 1704,
+   "endFrame": 1722,
+   "confidence": 0.83,
+   "keyword": true
+  },
+  {
+   "i": 114,
+   "text": "বুক",
+   "startMs": 28741,
+   "endMs": 28901,
+   "startFrame": 1724,
+   "endFrame": 1734,
+   "confidence": 0.93,
+   "keyword": false
+  },
+  {
+   "i": 115,
+   "text": "করাটা",
+   "startMs": 28901,
+   "endMs": 29222,
+   "startFrame": 1734,
+   "endFrame": 1753,
+   "confidence": 0.88,
+   "keyword": false
+  },
+  {
+   "i": 116,
+   "text": "আবশ্যক।",
+   "startMs": 29242,
+   "endMs": 29562,
+   "startFrame": 1754,
+   "endFrame": 1773,
+   "confidence": 0.23,
+   "keyword": false
+  }
+ ],
+ "phrases": [
+  {
+   "id": "P01",
+   "text": "সো নতুন কোনো অফার আসছে",
+   "words": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "startMs": 40,
+   "endMs": 1101,
+   "showUntilMs": 1121,
+   "startFrame": 2,
+   "showUntilFrame": 67
+  },
+  {
+   "id": "P02",
+   "text": "অথবা নতুন কোনো",
+   "words": [
+    6,
+    7,
+    8
+   ],
+   "startMs": 1121,
+   "endMs": 1641,
+   "showUntilMs": 1641,
+   "startFrame": 67,
+   "showUntilFrame": 98
+  },
+  {
+   "id": "P03",
+   "text": "ডিসকাউন্ট দিয়েছেন।",
+   "words": [
+    9,
+    10
+   ],
+   "startMs": 1641,
+   "endMs": 2342,
+   "showUntilMs": 2422,
+   "startFrame": 98,
+   "showUntilFrame": 145
+  },
+  {
+   "id": "P04",
+   "text": "এখন চাচ্ছেন পুরো",
+   "words": [
+    11,
+    12,
+    13
+   ],
+   "startMs": 2422,
+   "endMs": 3302,
+   "showUntilMs": 3342,
+   "startFrame": 145,
+   "showUntilFrame": 200
+  },
+  {
+   "id": "P05",
+   "text": "ওয়েবসাইটের সকল",
+   "words": [
+    14,
+    15
+   ],
+   "startMs": 3342,
+   "endMs": 4103,
+   "showUntilMs": 4123,
+   "startFrame": 200,
+   "showUntilFrame": 247
+  },
+  {
+   "id": "P06",
+   "text": "ভিজিটরকে দেখানোর জন্য।",
+   "words": [
+    16,
+    17,
+    18
+   ],
+   "startMs": 4123,
+   "endMs": 5124,
+   "showUntilMs": 5204,
+   "startFrame": 247,
+   "showUntilFrame": 312
+  },
+  {
+   "id": "P07",
+   "text": "যারাই ওয়েবসাইটে ঢুকবে",
+   "words": [
+    19,
+    20,
+    21
+   ],
+   "startMs": 5204,
+   "endMs": 6145,
+   "showUntilMs": 6185,
+   "startFrame": 312,
+   "showUntilFrame": 371
+  },
+  {
+   "id": "P08",
+   "text": "তারা যেন এই জিনিসটা",
+   "words": [
+    22,
+    23,
+    24,
+    25
+   ],
+   "startMs": 6185,
+   "endMs": 6925,
+   "showUntilMs": 6925,
+   "startFrame": 371,
+   "showUntilFrame": 415
+  },
+  {
+   "id": "P09",
+   "text": "দেখতে পায় অন্তত।",
+   "words": [
+    26,
+    27,
+    28
+   ],
+   "startMs": 6925,
+   "endMs": 7546,
+   "showUntilMs": 7566,
+   "startFrame": 415,
+   "showUntilFrame": 453
+  },
+  {
+   "id": "P10",
+   "text": "তো এই জিনিসটা",
+   "words": [
+    29,
+    30,
+    31
+   ],
+   "startMs": 7566,
+   "endMs": 8086,
+   "showUntilMs": 8236,
+   "startFrame": 453,
+   "showUntilFrame": 494
+  },
+  {
+   "id": "P11",
+   "text": "যারা ট্রাই করতেছেন",
+   "words": [
+    32,
+    33,
+    34
+   ],
+   "startMs": 8246,
+   "endMs": 9027,
+   "showUntilMs": 9027,
+   "startFrame": 494,
+   "showUntilFrame": 541
+  },
+  {
+   "id": "P12",
+   "text": "তাদের জন্য কিন্তু আমাদের",
+   "words": [
+    35,
+    36,
+    37,
+    38
+   ],
+   "startMs": 9027,
+   "endMs": 9807,
+   "showUntilMs": 9807,
+   "startFrame": 541,
+   "showUntilFrame": 588
+  },
+  {
+   "id": "P13",
+   "text": "এই অ্যানাউন্সমেন্ট ফিচারটা",
+   "words": [
+    39,
+    40,
+    41
+   ],
+   "startMs": 9807,
+   "endMs": 10848,
+   "showUntilMs": 10998,
+   "startFrame": 588,
+   "showUntilFrame": 659
+  },
+  {
+   "id": "P14",
+   "text": "খুবই ভালো কাজ করবে।",
+   "words": [
+    42,
+    43,
+    44,
+    45
+   ],
+   "startMs": 11048,
+   "endMs": 12089,
+   "showUntilMs": 12239,
+   "startFrame": 662,
+   "showUntilFrame": 734
+  },
+  {
+   "id": "P15",
+   "text": "আপনি জাস্ট ওখানে",
+   "words": [
+    46,
+    47,
+    48
+   ],
+   "startMs": 12249,
+   "endMs": 12850,
+   "showUntilMs": 12910,
+   "startFrame": 734,
+   "showUntilFrame": 774
+  },
+  {
+   "id": "P16",
+   "text": "লিখে দিলেন একটা,",
+   "words": [
+    49,
+    50,
+    51
+   ],
+   "startMs": 12910,
+   "endMs": 13450,
+   "showUntilMs": 13450,
+   "startFrame": 774,
+   "showUntilFrame": 807
+  },
+  {
+   "id": "P17",
+   "text": "দেন তারপর প্রত্যেকজন",
+   "words": [
+    52,
+    53,
+    54
+   ],
+   "startMs": 13450,
+   "endMs": 14331,
+   "showUntilMs": 14331,
+   "startFrame": 807,
+   "showUntilFrame": 859
+  },
+  {
+   "id": "P18",
+   "text": "যারা ঢুকবে তাদের কাছে",
+   "words": [
+    55,
+    56,
+    57,
+    58
+   ],
+   "startMs": 14331,
+   "endMs": 15111,
+   "showUntilMs": 15111,
+   "startFrame": 859,
+   "showUntilFrame": 906
+  },
+  {
+   "id": "P19",
+   "text": "পপআপ চলে আসবে অ্যান্ড",
+   "words": [
+    59,
+    60,
+    61,
+    62
+   ],
+   "startMs": 15111,
+   "endMs": 15952,
+   "showUntilMs": 15972,
+   "startFrame": 906,
+   "showUntilFrame": 958
+  },
+  {
+   "id": "P20",
+   "text": "উপরে ব্যানারে থাকবে।",
+   "words": [
+    63,
+    64,
+    65
+   ],
+   "startMs": 15972,
+   "endMs": 16752,
+   "showUntilMs": 16873,
+   "startFrame": 958,
+   "showUntilFrame": 1012
+  },
+  {
+   "id": "P21",
+   "text": "সো এই জিনিসটা কিন্তু",
+   "words": [
+    66,
+    67,
+    68,
+    69
+   ],
+   "startMs": 16873,
+   "endMs": 17533,
+   "showUntilMs": 17553,
+   "startFrame": 1012,
+   "showUntilFrame": 1053
+  },
+  {
+   "id": "P22",
+   "text": "খুবই কুল একটা ফিচার",
+   "words": [
+    70,
+    71,
+    72,
+    73
+   ],
+   "startMs": 17553,
+   "endMs": 18554,
+   "showUntilMs": 18574,
+   "startFrame": 1053,
+   "showUntilFrame": 1114
+  },
+  {
+   "id": "P23",
+   "text": "অ্যান্ড খুবই",
+   "words": [
+    74,
+    75
+   ],
+   "startMs": 18574,
+   "endMs": 18974,
+   "showUntilMs": 18994,
+   "startFrame": 1114,
+   "showUntilFrame": 1139
+  },
+  {
+   "id": "P24",
+   "text": "ইম্পর্ট্যান্ট একটা ফিচার।",
+   "words": [
+    76,
+    77,
+    78
+   ],
+   "startMs": 18994,
+   "endMs": 19995,
+   "showUntilMs": 20055,
+   "startFrame": 1139,
+   "showUntilFrame": 1203
+  },
+  {
+   "id": "P25",
+   "text": "অনেক ই-কমার্সরাই",
+   "words": [
+    79,
+    80
+   ],
+   "startMs": 20055,
+   "endMs": 20715,
+   "showUntilMs": 20755,
+   "startFrame": 1203,
+   "showUntilFrame": 1245
+  },
+  {
+   "id": "P26",
+   "text": "মিস করে ফেলে এই ফিচারটা,",
+   "words": [
+    81,
+    82,
+    83,
+    84,
+    85
+   ],
+   "startMs": 20755,
+   "endMs": 21656,
+   "showUntilMs": 21656,
+   "startFrame": 1245,
+   "showUntilFrame": 1299
+  },
+  {
+   "id": "P27",
+   "text": "বাট আমাদের কাছে কিন্তু",
+   "words": [
+    86,
+    87,
+    88,
+    89
+   ],
+   "startMs": 21656,
+   "endMs": 22437,
+   "showUntilMs": 22477,
+   "startFrame": 1299,
+   "showUntilFrame": 1348
+  },
+  {
+   "id": "P28",
+   "text": "এই ফিচারটাও এভেইলেবল আছে।",
+   "words": [
+    90,
+    91,
+    92,
+    93
+   ],
+   "startMs": 22477,
+   "endMs": 23678,
+   "showUntilMs": 23698,
+   "startFrame": 1348,
+   "showUntilFrame": 1421
+  },
+  {
+   "id": "P29",
+   "text": "সো এটা কিন্তু সব কিছু",
+   "words": [
+    94,
+    95,
+    96,
+    97,
+    98
+   ],
+   "startMs": 23698,
+   "endMs": 24538,
+   "showUntilMs": 24538,
+   "startFrame": 1421,
+   "showUntilFrame": 1472
+  },
+  {
+   "id": "P30",
+   "text": "আপনি পেয়ে যাবেন",
+   "words": [
+    99,
+    100,
+    101
+   ],
+   "startMs": 24538,
+   "endMs": 25079,
+   "showUntilMs": 25229,
+   "startFrame": 1472,
+   "showUntilFrame": 1513
+  },
+  {
+   "id": "P31",
+   "text": "আমাদের ই-কমার্স",
+   "words": [
+    102,
+    103
+   ],
+   "startMs": 25259,
+   "endMs": 25879,
+   "showUntilMs": 25879,
+   "startFrame": 1515,
+   "showUntilFrame": 1552
+  },
+  {
+   "id": "P32",
+   "text": "ইকোসিস্টেমের মধ্যেই।",
+   "words": [
+    104,
+    105
+   ],
+   "startMs": 25879,
+   "endMs": 26640,
+   "showUntilMs": 26790,
+   "startFrame": 1552,
+   "showUntilFrame": 1607
+  },
+  {
+   "id": "P33",
+   "text": "সো",
+   "words": [
+    106
+   ],
+   "startMs": 26820,
+   "endMs": 26900,
+   "showUntilMs": 27050,
+   "startFrame": 1609,
+   "showUntilFrame": 1623
+  },
+  {
+   "id": "P34",
+   "text": "দেরি না করে এখনই",
+   "words": [
+    107,
+    108,
+    109,
+    110
+   ],
+   "startMs": 27220,
+   "endMs": 27921,
+   "showUntilMs": 27961,
+   "startFrame": 1633,
+   "showUntilFrame": 1677
+  },
+  {
+   "id": "P35",
+   "text": "কিন্তু একটা মিটিং",
+   "words": [
+    111,
+    112,
+    113
+   ],
+   "startMs": 27961,
+   "endMs": 28701,
+   "showUntilMs": 28741,
+   "startFrame": 1677,
+   "showUntilFrame": 1724
+  },
+  {
+   "id": "P36",
+   "text": "বুক করাটা আবশ্যক।",
+   "words": [
+    114,
+    115,
+    116
+   ],
+   "startMs": 28741,
+   "endMs": 29562,
+   "showUntilMs": 29582,
+   "startFrame": 1724,
+   "showUntilFrame": 1774
+  }
+ ],
+ "scenes": [
+  {
+   "id": "S1",
+   "mode": "split",
+   "fromWord": 1,
+   "graphic": "OfferBadges",
+   "transition": "cut",
+   "transitionDesc": "Opens directly on the split layout; first badge springs in on 'অফার'.",
+   "graphicsDesc": "Reference-style tilted badges on the green backdrop: a lime 'NEW OFFER' badge, then a white 'DISCOUNT' badge with a lime NEW star and a lime price-tag icon with %.",
+   "reason": "Hook: the speaker's face establishes who is talking while the top half names the two things he lists (offer, discount).",
+   "startFrame": 0,
+   "endFrame": 137,
+   "startMs": 0.0,
+   "endMs": 2283.3,
+   "words": [
+    1,
+    10
+   ],
+   "narration": "সো নতুন কোনো অফার আসছে অথবা নতুন কোনো ডিসকাউন্ট দিয়েছেন।",
+   "cues": [
+    {
+     "id": "offerBadge",
+     "word": 4,
+     "wordText": "অফার",
+     "wordMs": 620,
+     "ms": 570,
+     "frame": 34,
+     "localFrame": 34,
+     "desc": "'NEW OFFER' badge springs in (tilted, overshoot)"
+    },
+    {
+     "id": "discountBadge",
+     "word": 9,
+     "wordText": "ডিসকাউন্ট",
+     "wordMs": 1641,
+     "ms": 1591,
+     "frame": 95,
+     "localFrame": 95,
+     "desc": "'DISCOUNT' badge + % tag spring in"
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "mode": "graphics",
+   "fromWord": 11,
+   "graphic": "WebsiteVisitors",
+   "transition": "layout",
+   "transitionDesc": "Face panel slides down out of frame (18 frames, ease in-out); graphics take the full frame.",
+   "graphicsDesc": "Headline 'Show it to Every Visitor' (lime keyword), an animated browser window of a generic store with the offer card inside, then visitor avatars flowing into the site.",
+   "reason": "Explains the goal (whole website, all visitors) — a website + audience visual needs the full frame.",
+   "startFrame": 137,
+   "endFrame": 304,
+   "startMs": 2283.3,
+   "endMs": 5066.7,
+   "words": [
+    11,
+    18
+   ],
+   "narration": "এখন চাচ্ছেন পুরো ওয়েবসাইটের সকল ভিজিটরকে দেখানোর জন্য।",
+   "cues": [
+    {
+     "id": "headline",
+     "word": 13,
+     "wordText": "পুরো",
+     "wordMs": 3082,
+     "ms": 3032,
+     "frame": 181,
+     "localFrame": 44,
+     "desc": "Headline words rise in (staggered)"
+    },
+    {
+     "id": "browser",
+     "word": 14,
+     "wordText": "ওয়েবসাইটের",
+     "wordMs": 3342,
+     "ms": 3292,
+     "frame": 197,
+     "localFrame": 60,
+     "desc": "Browser window builds (frame, then content rows stagger)"
+    },
+    {
+     "id": "visitors",
+     "word": 16,
+     "wordText": "ভিজিটরকে",
+     "wordMs": 4123,
+     "ms": 4073,
+     "frame": 244,
+     "localFrame": 107,
+     "desc": "Visitor avatars stream into the browser one by one"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "mode": "face",
+   "fromWord": 19,
+   "graphic": "none",
+   "transition": "layout",
+   "transitionDesc": "Face panel rises to full frame (18 frames, ease in-out) with a slow push-in.",
+   "graphicsDesc": "None — speaker only, subtitles lower third.",
+   "reason": "Direct explanation to camera ('everyone who enters should at least see this') — the speaker's presence carries it.",
+   "startFrame": 304,
+   "endFrame": 564,
+   "startMs": 5066.7,
+   "endMs": 9400.0,
+   "words": [
+    19,
+    37
+   ],
+   "narration": "যারাই ওয়েবসাইটে ঢুকবে তারা যেন এই জিনিসটা দেখতে পায় অন্তত। তো এই জিনিসটা যারা ট্রাই করতেছেন তাদের জন্য কিন্তু",
+   "cues": []
+  },
+  {
+   "id": "S4",
+   "mode": "split",
+   "fromWord": 38,
+   "graphic": "AnnouncementCard",
+   "transition": "layout",
+   "transitionDesc": "Face panel shrinks to the bottom half; feature card enters in the top half.",
+   "graphicsDesc": "White UI card 'Announcement' feature (megaphone icon, FEATURE label) springs in on the word; a lime 'Works great' check pill follows on 'ভালো'.",
+   "reason": "Introduces the product feature by name while the speaker keeps vouching for it.",
+   "startFrame": 564,
+   "endFrame": 726,
+   "startMs": 9400.0,
+   "endMs": 12100.0,
+   "words": [
+    38,
+    45
+   ],
+   "narration": "আমাদের এই অ্যানাউন্সমেন্ট ফিচারটা খুবই ভালো কাজ করবে।",
+   "cues": [
+    {
+     "id": "announceCard",
+     "word": 40,
+     "wordText": "অ্যানাউন্সমেন্ট",
+     "wordMs": 9887,
+     "ms": 9837,
+     "frame": 590,
+     "localFrame": 26,
+     "desc": "'Announcement' feature card springs in"
+    },
+    {
+     "id": "worksGreat",
+     "word": 43,
+     "wordText": "ভালো",
+     "wordMs": 11368,
+     "ms": 11318,
+     "frame": 679,
+     "localFrame": 115,
+     "desc": "'Works great' check pill pops under the card"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "mode": "graphics",
+   "fromWord": 46,
+   "graphic": "AnnouncementDemo",
+   "transition": "layout",
+   "transitionDesc": "Face slides out; full-frame demo.",
+   "graphicsDesc": "Illustrative flow (not a real screen recording): an 'Announcement' composer — text is typed in, Publish is clicked — then a store website where visitors arrive, a pop-up appears on 'পপআপ' and a top banner slides in on 'ব্যানারে'.",
+   "reason": "Demonstrates how the feature works step by step — a software flow needs the whole frame.",
+   "startFrame": 726,
+   "endFrame": 1004,
+   "startMs": 12100.0,
+   "endMs": 16733.3,
+   "words": [
+    46,
+    65
+   ],
+   "narration": "আপনি জাস্ট ওখানে লিখে দিলেন একটা, দেন তারপর প্রত্যেকজন যারা ঢুকবে তাদের কাছে পপআপ চলে আসবে অ্যান্ড উপরে ব্যানারে থাকবে।",
+   "cues": [
+    {
+     "id": "composer",
+     "word": 46,
+     "wordText": "আপনি",
+     "wordMs": 12249,
+     "ms": 12249,
+     "frame": 734,
+     "localFrame": 8,
+     "desc": "Composer panel enters"
+    },
+    {
+     "id": "typing",
+     "word": 49,
+     "wordText": "লিখে",
+     "wordMs": 12910,
+     "ms": 12860,
+     "frame": 771,
+     "localFrame": 45,
+     "desc": "Message is typed into the field"
+    },
+    {
+     "id": "publish",
+     "word": 52,
+     "wordText": "দেন",
+     "wordMs": 13450,
+     "ms": 13400,
+     "frame": 804,
+     "localFrame": 78,
+     "desc": "Cursor presses 'Publish'"
+    },
+    {
+     "id": "siteView",
+     "word": 54,
+     "wordText": "প্রত্যেকজন",
+     "wordMs": 13810,
+     "ms": 13760,
+     "frame": 825,
+     "localFrame": 99,
+     "desc": "View moves to the store website; visitors arrive"
+    },
+    {
+     "id": "popup",
+     "word": 59,
+     "wordText": "পপআপ",
+     "wordMs": 15111,
+     "ms": 15061,
+     "frame": 903,
+     "localFrame": 177,
+     "desc": "Announcement pop-up springs up over the site"
+    },
+    {
+     "id": "banner",
+     "word": 64,
+     "wordText": "ব্যানারে",
+     "wordMs": 16212,
+     "ms": 16162,
+     "frame": 969,
+     "localFrame": 243,
+     "desc": "Top announcement banner slides down"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "mode": "split",
+   "fromWord": 66,
+   "graphic": "CoolImportant",
+   "transition": "layout",
+   "transitionDesc": "Face rises back into the bottom half; feature card re-enters top.",
+   "graphicsDesc": "The 'Announcement' card centred; tilted 'COOL FEATURE' (lime) and 'IMPORTANT' (white, NEW star) badges pop around it on the spoken words.",
+   "reason": "Speaker gives his opinion (cool, important) — face stays visible, badges underline the two claims.",
+   "startFrame": 1004,
+   "endFrame": 1195,
+   "startMs": 16733.3,
+   "endMs": 19916.7,
+   "words": [
+    66,
+    78
+   ],
+   "narration": "সো এই জিনিসটা কিন্তু খুবই কুল একটা ফিচার অ্যান্ড খুবই ইম্পর্ট্যান্ট একটা ফিচার।",
+   "cues": [
+    {
+     "id": "card",
+     "word": 68,
+     "wordText": "জিনিসটা",
+     "wordMs": 17093,
+     "ms": 17043,
+     "frame": 1022,
+     "localFrame": 18,
+     "desc": "Feature card enters"
+    },
+    {
+     "id": "coolBadge",
+     "word": 71,
+     "wordText": "কুল",
+     "wordMs": 17893,
+     "ms": 17843,
+     "frame": 1070,
+     "localFrame": 66,
+     "desc": "'COOL FEATURE' badge springs in"
+    },
+    {
+     "id": "importantBadge",
+     "word": 76,
+     "wordText": "ইম্পর্ট্যান্ট",
+     "wordMs": 18994,
+     "ms": 18944,
+     "frame": 1136,
+     "localFrame": 132,
+     "desc": "'IMPORTANT' badge springs in"
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "mode": "split",
+   "fromWord": 79,
+   "graphic": "MissedAvailable",
+   "transition": "swap",
+   "transitionDesc": "Layout stays split; top graphic swaps (old card exits up, new card rises in).",
+   "graphicsDesc": "Checklist card 'Most e-commerce stores' with generic rows; the Announcement row gets a red cross + strike on 'মিস'. On 'আমাদের' the card header flips to 'With us'; on 'এভেইলেবল' the cross turns into a green check and an 'AVAILABLE' stamp lands.",
+   "reason": "Problem → solution contrast; both the speaker and the visual matter.",
+   "startFrame": 1195,
+   "endFrame": 1413,
+   "startMs": 19916.7,
+   "endMs": 23550.0,
+   "words": [
+    79,
+    93
+   ],
+   "narration": "অনেক ই-কমার্সরাই মিস করে ফেলে এই ফিচারটা, বাট আমাদের কাছে কিন্তু এই ফিচারটাও এভেইলেবল আছে।",
+   "cues": [
+    {
+     "id": "listCard",
+     "word": 79,
+     "wordText": "অনেক",
+     "wordMs": 20055,
+     "ms": 20055,
+     "frame": 1203,
+     "localFrame": 8,
+     "desc": "Checklist card rises in, rows stagger"
+    },
+    {
+     "id": "missed",
+     "word": 81,
+     "wordText": "মিস",
+     "wordMs": 20755,
+     "ms": 20705,
+     "frame": 1242,
+     "localFrame": 47,
+     "desc": "Red cross + strike-through on the Announcement row"
+    },
+    {
+     "id": "withUs",
+     "word": 87,
+     "wordText": "আমাদের",
+     "wordMs": 21836,
+     "ms": 21786,
+     "frame": 1307,
+     "localFrame": 112,
+     "desc": "Card header flips to 'With us'"
+    },
+    {
+     "id": "available",
+     "word": 92,
+     "wordText": "এভেইলেবল",
+     "wordMs": 23057,
+     "ms": 23007,
+     "frame": 1380,
+     "localFrame": 185,
+     "desc": "Cross turns into a check, 'AVAILABLE' stamp lands"
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "mode": "graphics",
+   "fromWord": 94,
+   "graphic": "Ecosystem",
+   "transition": "wipe",
+   "transitionDesc": "Lime panel wipes up over the frame and off the top (reference transition); the full-frame ecosystem is revealed behind it.",
+   "graphicsDesc": "Network diagram: a central hub, then nodes for things named in the video (Website, Offers, Discounts, Announcement, Pop-up, Banner) connect to it; headline 'E-commerce Ecosystem'.",
+   "reason": "'Everything inside our ecosystem' is a systems concept — needs the full frame.",
+   "startFrame": 1413,
+   "endFrame": 1601,
+   "startMs": 23550.0,
+   "endMs": 26683.3,
+   "words": [
+    94,
+    105
+   ],
+   "narration": "সো এটা কিন্তু সব কিছু আপনি পেয়ে যাবেন আমাদের ই-কমার্স ইকোসিস্টেমের মধ্যেই।",
+   "cues": [
+    {
+     "id": "hub",
+     "word": 97,
+     "wordText": "সব",
+     "wordMs": 24198,
+     "ms": 24148,
+     "frame": 1448,
+     "localFrame": 35,
+     "desc": "Central hub springs in"
+    },
+    {
+     "id": "nodes",
+     "word": 98,
+     "wordText": "কিছু",
+     "wordMs": 24378,
+     "ms": 24328,
+     "frame": 1459,
+     "localFrame": 46,
+     "desc": "Six feature nodes orbit in (staggered 5 frames)"
+    },
+    {
+     "id": "headline",
+     "word": 103,
+     "wordText": "ই-কমার্স",
+     "wordMs": 25579,
+     "ms": 25529,
+     "frame": 1531,
+     "localFrame": 118,
+     "desc": "'E-commerce Ecosystem' headline rises in"
+    },
+    {
+     "id": "links",
+     "word": 104,
+     "wordText": "ইকোসিস্টেমের",
+     "wordMs": 25879,
+     "ms": 25829,
+     "frame": 1549,
+     "localFrame": 136,
+     "desc": "Connection lines light up lime"
+    }
+   ]
+  },
+  {
+   "id": "S9",
+   "mode": "face",
+   "fromWord": 106,
+   "graphic": "BookMeeting",
+   "transition": "layout",
+   "transitionDesc": "Face rises to full frame for the call to action.",
+   "graphicsDesc": "Speaker full frame; a lime 'Book a Meeting' button springs up on 'মিটিং' and is pressed on 'বুক'.",
+   "reason": "Call to action — direct, personal, speaker-led.",
+   "startFrame": 1601,
+   "endFrame": 1775,
+   "startMs": 26683.3,
+   "endMs": 29583.3,
+   "words": [
+    106,
+    116
+   ],
+   "narration": "সো দেরি না করে এখনই কিন্তু একটা মিটিং বুক করাটা আবশ্যক।",
+   "cues": [
+    {
+     "id": "ctaButton",
+     "word": 113,
+     "wordText": "মিটিং",
+     "wordMs": 28401,
+     "ms": 28351,
+     "frame": 1701,
+     "localFrame": 100,
+     "desc": "'Book a Meeting' button springs in"
+    },
+    {
+     "id": "ctaPress",
+     "word": 114,
+     "wordText": "বুক",
+     "wordMs": 28741,
+     "ms": 28691,
+     "frame": 1721,
+     "localFrame": 120,
+     "desc": "Button press + glow pulse"
+    }
+   ]
+  }
+ ],
+ "layoutChanges": [
+  {
+   "frame": 137,
+   "ms": 2283.3,
+   "from": "split",
+   "to": "graphics",
+   "type": "layout",
+   "frames": 18
+  },
+  {
+   "frame": 304,
+   "ms": 5066.7,
+   "from": "graphics",
+   "to": "face",
+   "type": "layout",
+   "frames": 18
+  },
+  {
+   "frame": 564,
+   "ms": 9400.0,
+   "from": "face",
+   "to": "split",
+   "type": "layout",
+   "frames": 18
+  },
+  {
+   "frame": 726,
+   "ms": 12100.0,
+   "from": "split",
+   "to": "graphics",
+   "type": "layout",
+   "frames": 18
+  },
+  {
+   "frame": 1004,
+   "ms": 16733.3,
+   "from": "graphics",
+   "to": "split",
+   "type": "layout",
+   "frames": 18
+  },
+  {
+   "frame": 1413,
+   "ms": 23550.0,
+   "from": "split",
+   "to": "graphics",
+   "type": "wipe",
+   "frames": 18
+  },
+  {
+   "frame": 1601,
+   "ms": 26683.3,
+   "from": "graphics",
+   "to": "face",
+   "type": "layout",
+   "frames": 18
+  }
+ ],
+ "sfx": [
+  {
+   "file": "pop.wav",
+   "frame": 32,
+   "volume": 0.35,
+   "cue": "offerBadge",
+   "ms": 533.3
+  },
+  {
+   "file": "pop.wav",
+   "frame": 93,
+   "volume": 0.35,
+   "cue": "discountBadge",
+   "ms": 1550.0
+  },
+  {
+   "file": "whoosh.wav",
+   "frame": 133,
+   "volume": 0.22,
+   "cue": "S2-transition",
+   "ms": 2216.7
+  },
+  {
+   "file": "pop.wav",
+   "frame": 195,
+   "volume": 0.3,
+   "cue": "browser",
+   "ms": 3250.0
+  },
+  {
+   "file": "tick.wav",
+   "frame": 242,
+   "volume": 0.3,
+   "cue": "visitors",
+   "ms": 4033.3
+  },
+  {
+   "file": "pop.wav",
+   "frame": 588,
+   "volume": 0.35,
+   "cue": "announceCard",
+   "ms": 9800.0
+  },
+  {
+   "file": "tick.wav",
+   "frame": 677,
+   "volume": 0.3,
+   "cue": "worksGreat",
+   "ms": 11283.3
+  },
+  {
+   "file": "whoosh.wav",
+   "frame": 722,
+   "volume": 0.22,
+   "cue": "S5-transition",
+   "ms": 12033.3
+  },
+  {
+   "file": "click.wav",
+   "frame": 769,
+   "volume": 0.3,
+   "cue": "typing",
+   "ms": 12816.7
+  },
+  {
+   "file": "click.wav",
+   "frame": 802,
+   "volume": 0.45,
+   "cue": "publish",
+   "ms": 13366.7
+  },
+  {
+   "file": "pop.wav",
+   "frame": 901,
+   "volume": 0.4,
+   "cue": "popup",
+   "ms": 15016.7
+  },
+  {
+   "file": "tick.wav",
+   "frame": 967,
+   "volume": 0.35,
+   "cue": "banner",
+   "ms": 16116.7
+  },
+  {
+   "file": "pop.wav",
+   "frame": 1068,
+   "volume": 0.35,
+   "cue": "coolBadge",
+   "ms": 17800.0
+  },
+  {
+   "file": "pop.wav",
+   "frame": 1134,
+   "volume": 0.35,
+   "cue": "importantBadge",
+   "ms": 18900.0
+  },
+  {
+   "file": "tick.wav",
+   "frame": 1240,
+   "volume": 0.3,
+   "cue": "missed",
+   "ms": 20666.7
+  },
+  {
+   "file": "chime.wav",
+   "frame": 1378,
+   "volume": 0.3,
+   "cue": "available",
+   "ms": 22966.7
+  },
+  {
+   "file": "whoosh.wav",
+   "frame": 1405,
+   "volume": 0.25,
+   "cue": "S8-transition",
+   "ms": 23416.7
+  },
+  {
+   "file": "thump.wav",
+   "frame": 1413,
+   "volume": 0.3,
+   "cue": "S8-transition",
+   "ms": 23550.0
+  },
+  {
+   "file": "pop.wav",
+   "frame": 1446,
+   "volume": 0.3,
+   "cue": "hub",
+   "ms": 24100.0
+  },
+  {
+   "file": "tick.wav",
+   "frame": 1547,
+   "volume": 0.25,
+   "cue": "links",
+   "ms": 25783.3
+  },
+  {
+   "file": "pop.wav",
+   "frame": 1699,
+   "volume": 0.35,
+   "cue": "ctaButton",
+   "ms": 28316.7
+  },
+  {
+   "file": "chime.wav",
+   "frame": 1719,
+   "volume": 0.3,
+   "cue": "ctaPress",
+   "ms": 28650.0
+  }
+ ]
+}
