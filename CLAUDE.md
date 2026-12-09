@@ -34,7 +34,12 @@ Every new video gets the next number `<n>` (1, 2, 3 …) and keeps all its files
 | `src/` | Remotion: `theme.ts` → `Root.tsx` (auto-loads every `videos/v<n>/index.tsx` — never edit it per video) → `videos/v<n>/` (that video's scenes; `index.tsx` default-exports a component returning its `<Composition>`s, IDs prefixed `V<n>-`, e.g. `V2-Reel`) → shared `components/` |
 - Tools find the video number from the path they are given (`inputs/<n>/…` or `public/<n>/…`, via `tools/video_paths.py`) and write to `work/<n>/` or `public/<n>/` on their own; they refuse a path without a number.
 - When the user says "video 2" or "folder 2", that means `inputs/2/`. Reusable pieces built for one video go to shared `src/components/` / `tools/`, never inside `videos/v<n>/`.
-- **Parallel chats** (one chat per video, 2–3 at once): touch only your video's `inputs/<n>`, `public/<n>`, `work/<n>`, `out/<n>`, `src/videos/v<n>/`, `history/` file. Shared files (`src/components/`, `tools/`, `theme.ts`, `CLAUDE.md`) may be edited by another chat — if the user has other video chats open, build new/changed pieces inside `videos/v<n>/` and move them to shared folders after delivery, re-reading the shared file first. Run alignment and renders one at a time across chats (8 GB RAM); give each Studio its own port (`npm run studio -- --port 3001`). Commit only your own paths (`git add <paths>`, never `-A`).
+- **Parallel chats** (one chat per video; ~3 active at once on 8 GB RAM). Chats can't see each other, so **always assume others are running** and check yourself — never rely on the user saying so:
+  - Touch only your video's `inputs/<n>`, `public/<n>`, `work/<n>`, `out/<n>`, `src/videos/v<n>/` and `history/` file.
+  - Before alignment or a render, check none is already running: `Get-CimInstance Win32_Process | ? { $_.CommandLine -match 'remotion(.js)? render|align\.py' }`. If one is, wait for it.
+  - Studio: read the URL `npm run studio` prints — it moves to the next free port when 3000 is taken.
+  - Before editing a shared file (`src/components/`, `tools/`, `theme.ts`, `CLAUDE.md`), run `git status`: changes you didn't make mean another chat is working — build the piece inside `videos/v<n>/` and move it to shared folders after delivery, re-reading the shared file first.
+  - Commit only your own paths (`git add <paths>`, never `-A`).
 | `tools/` | Python helpers — run from the repo root with `.venv\Scripts\python`, except `align.py` → `.venv-df\Scripts\python` |
 | `history/` | One notes file per finished video (committed to git) — see "Video history" |
 
